@@ -3,12 +3,13 @@
 (เดิมชื่อ YRK Easy PDF / formerly YRK Easy PDF)
 
 โปรแกรม PDF ฟรีสำหรับ Windows ทำในประเทศไทย อ่าน กรอกฟอร์ม แก้ข้อความ เซ็นชื่อ จัดการหน้า แปลง PDF เป็น Word / Excel / PowerPoint
-อ่านข้อความจากภาพสแกน (OCR ภาษาไทยและอังกฤษ) และเปิดแบบ AutoCAD (DWG/DXF) ได้ในโปรแกรมเดียว
+อ่านข้อความจากภาพสแกน (OCR ภาษาไทยและอังกฤษ) จับภาพบางส่วนของหน้า และเปิดแบบ AutoCAD (DWG/DXF) ได้ในโปรแกรมเดียว
 มีเครื่องมือสำหรับงานบัญชี: ออกใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice) จำนวนเงินเป็นตัวหนังสือ ตรายางพร้อมวันที่ พ.ศ. และจัดหน้าสแกน
 ฟรีทุกความสามารถ ใช้ในบริษัทได้ ไม่มีโฆษณา ไม่ต้องสมัครบัญชี เอกสารอยู่ในเครื่องของคุณ ไม่ถูกส่งให้ AI หรือคลาวด์
 
 A free PDF program for Windows, made in Thailand: read, fill in, edit and sign PDFs, organise pages, convert
-PDF to Word, Excel and PowerPoint, recognise scanned text (Thai and English) and open AutoCAD drawings. For
+PDF to Word, Excel and PowerPoint, recognise scanned text (Thai and English), copy part of a page as a picture
+and open AutoCAD drawings. For
 accounting work it makes e-Tax Invoices, writes amounts in words, stamps documents with the Thai date and
 cleans up scans. Every feature is free, also for business use. No ads, no account; documents stay on your computer and are never
 sent to an AI or cloud service.
@@ -35,20 +36,46 @@ key, and the program refuses an update whose signature does not match. The sourc
 - [Issues](https://github.com/YR-KEN426/YRK-PDF/issues/new/choose): แจ้งปัญหาหรือเสนอความคิด
   (เป็นข้อมูลสาธารณะ อย่าแนบเอกสารที่มีข้อมูลส่วนตัว) / bug reports and ideas (public: do not attach private documents)
 - [แบบฟอร์มความคิดเห็น / Feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd-H6KQaZ6cZFB6L73aECFCWo84fS7jO5z4AyMol7P8mzGuJQ/viewform)
-  (ไม่ต้องล็อกอิน / no sign-in) หรืออีเมล / or email yrken.official@gmail.com
+  (ไม่ต้องล็อกอิน / no sign-in) หรืออีเมล / or email support@yrklab.com
 - ช่องโหว่ด้านความปลอดภัย แจ้งแบบส่วนตัว / security problems, privately:
   [Report a vulnerability](https://github.com/YR-KEN426/YRK-PDF/security/advisories/new)
-  or yrken.official@gmail.com
+  or support@yrklab.com
+
+## ข้อควรรู้ก่อนใช้ / Before you rely on it
+
+- YRK PDF ให้ใช้ฟรีตามสภาพที่เป็นอยู่ (as is) โดยไม่มีการรับประกันใด ๆ ตามสัญญาอนุญาต Apache-2.0 โปรดตรวจผลลัพธ์ทุกครั้งก่อนนำไปใช้หรือส่งต่อ โดยเฉพาะผล OCR และไฟล์ที่ปิดทับข้อมูล
+- ผลทางกฎหมายของลายเซ็นขึ้นกับวิธีเซ็นและใบรับรองที่ใช้ ถามผู้รับก่อนว่ายอมรับลายเซ็นแบบใด
+- e-Tax: ไม่ได้รับการรับรองจากกรมสรรพากร และยังไม่เคยทดสอบส่งจริง ผู้ใช้ต้องตรวจไฟล์และรับผิดชอบการส่งเอง
+- คุณต้องมีสิทธิ์ในเอกสาร รูปลายเซ็น และตรายางที่ใช้กับโปรแกรมนี้
+- ชื่อ YRK, YRK LAB, YRK PDF และไอคอน ไม่อยู่ในสัญญาอนุญาต รุ่นที่ดัดแปลงต้องใช้ชื่อและไอคอนของตัวเอง ดาวน์โหลดรุ่นทางการจาก pdf.yrklab.com หรือ Microsoft Store เท่านั้น
+
+English:
+
+- YRK PDF is free and provided "as is", without warranty of any kind, under the Apache License 2.0. Check the result before you rely on it or share it, above all OCR text and redacted files.
+- The legal effect of a signature depends on the signing method and certificate used. Ask the recipient which signatures they accept.
+- e-Tax: not certified by the Revenue Department and never tested by actually submitting. You must check the file and are responsible for submitting it yourself.
+- You are responsible for having the rights to the documents, signatures and stamps you use with this program.
+- The names YRK, YRK LAB, YRK PDF and the icon are not covered by the license; modified versions must use their own name and icon. Get official releases only from pdf.yrklab.com or the Microsoft Store.
+
+[License](https://github.com/YR-KEN426/YRK-PDF/blob/main/LICENSE) ·
+[Third-party notices](https://github.com/YR-KEN426/YRK-PDF/blob/main/THIRD-PARTY-NOTICES.md) ·
+[นโยบายความเป็นส่วนตัว](https://pdf.yrklab.com/#privacy) / [Privacy policy](https://pdf.yrklab.com/en/#privacy)
 
 ## สนับสนุนผู้พัฒนา / Support
 
 YRK PDF ฟรีสำหรับทุกคน รวมถึงใช้ในบริษัท และจะฟรีทุกความสามารถต่อไป ถ้าโปรแกรมช่วยให้งานของคุณง่ายขึ้น
 สนับสนุนการพัฒนาได้ที่ [Ko-fi](https://ko-fi.com/yrklab) / [GitHub Sponsors](https://github.com/sponsors/YR-KEN426)
-เงินสนับสนุนใช้เป็นค่าใบรับรองเซ็นโปรแกรม เวลาพัฒนา และค่าใช้จ่ายสำหรับทำ Platform อื่น (Windows on ARM, Android, macOS, iOS) ขอบคุณครับ
+การสนับสนุนเป็นการขอบคุณ ไม่ใช่การซื้อ ไม่ได้ปลดล็อกฟีเจอร์หรือได้สิทธิ์พิเศษ เงินช่วยค่าใบรับรองเซ็นโค้ดและเวลาพัฒนา ส่วนแพลตฟอร์มอื่นเป็นเป้าหมายร่วมที่ยังไม่มีกำหนดเวลา
 
 YRK PDF is free for everyone, including businesses, and will stay that way. If it saves you time, you can
-support its development through [Ko-fi](https://ko-fi.com/yrklab) / [GitHub Sponsors](https://github.com/sponsors/YR-KEN426): code signing,
-development time, and the costs of other platforms (Windows on ARM, Android, macOS, iOS). Thank you!
+support its development through [Ko-fi](https://ko-fi.com/yrklab) / [GitHub Sponsors](https://github.com/sponsors/YR-KEN426).
+Support is a thank-you, not a purchase: it does not unlock features or buy priority. It helps pay for a code-signing certificate and development time, and other platforms are a shared goal with no promised dates.
+
+## Thank you to supporters / ขอบคุณผู้สนับสนุน
+
+Thank you! If you'd like your name or a nickname on our thank-you list, email support@yrklab.com with the name to show. You can ask us to change or remove it at any time.
+
+ขอบคุณครับ ถ้าต้องการให้ใส่ชื่อหรือชื่อเล่นในรายชื่อขอบคุณ ส่งอีเมลมาที่ support@yrklab.com พร้อมชื่อที่ต้องการให้แสดง ขอแก้หรือลบได้ทุกเมื่อ
 
 ## How it is made
 
