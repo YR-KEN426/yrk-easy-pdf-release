@@ -24,6 +24,8 @@ newest file under [Releases](https://github.com/YR-KEN426/yrk-easy-pdf-release/r
 
 Windows 10 หรือ 11 แบบ 64 บิต / Windows 10 or 11, 64-bit.
 
+- [Microsoft Store](https://apps.microsoft.com/detail/9NSVPM7NG1QW): ติดตั้งผ่าน Store ไม่มีคำเตือน SmartScreen Store อัปเดตให้เอง / install from the Store, no SmartScreen warning, the Store keeps it updated
+
 ## What this repository is
 
 This repository holds the **releases** (installer, portable zip and the signed update feed that
