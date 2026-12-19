@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกรุ่นที่เหมาะกับคุณ | YRK PDF</title>
+<meta name="description" content="เทียบวิธีติดตั้ง อัปเดต และถอนการติดตั้ง YRK PDF รุ่น Microsoft Store, .exe และ zip เพื่อเลือกรุ่นที่เหมาะกับคุณ">
+<link rel="icon" type="image/png" href="../assets/img/icon.2f623f0b.png">
+<link rel="canonical" href="https://pdf.yrklab.com/compare/">
+<link rel="alternate" hreflang="th" href="https://pdf.yrklab.com/compare/">
+<link rel="alternate" hreflang="en" href="https://pdf.yrklab.com/en/compare/">
+<link rel="alternate" hreflang="x-default" href="https://pdf.yrklab.com/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YRK PDF">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="เลือกรุ่นที่เหมาะกับคุณ | YRK PDF">
+<meta property="og:description" content="เทียบวิธีติดตั้ง อัปเดต และถอนการติดตั้ง YRK PDF รุ่น Microsoft Store, .exe และ zip เพื่อเลือกรุ่นที่เหมาะกับคุณ">
+<meta property="og:url" content="https://pdf.yrklab.com/compare/">
+<meta property="og:image" content="https://pdf.yrklab.com/og-th.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YRK PDF อ่าน แก้ไข และเซ็น PDF ด้วยเมนูภาษาไทย ฟรีสำหรับ Windows">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Design B: light hero with floating feature chips in three colours (PDF tasks red, documents blue,
+     drawing review green), task cards, two picture boxes, install steps, grouped FAQ, dark closing band. */
+  /* IBM Plex Sans Thai (SIL Open Font License, fonts\IBM-Plex-OFL.txt), served with the site assets. */
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; font-display: swap; src: url("../assets/fonts/IBMPlexSansThai-Regular.03505089.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; font-display: swap; src: url("../assets/fonts/IBMPlexSansThai-Medium.8249537d.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; font-display: swap; src: url("../assets/fonts/IBMPlexSansThai-SemiBold.83f9d86c.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; font-display: swap; src: url("../assets/fonts/IBMPlexSansThai-Bold.c65640f0.woff2") format("woff2"); }
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --surface: #ffffff;
+    --text: #0e1116;
+    --muted: #4a5160;        /* 8.1:1 on white */
+    --muted-2: #5b6270;      /* 6.4:1 on white */
+    --line: #eceef1;
+    --chip-line: #f0edea;
+    --link: #2e343e;
+    --accent: #c62828;       /* white text on it: 5.6:1 */
+    --red: #c62828;  --red-soft: #fdecec;
+    --blue: #1d4ed8; --blue-soft: #e8eeff;
+    --green: #1b7f3b; --green-soft: #e6f4ea;
+    --dark-btn: #0e1116; --dark-btn-text: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.75); --nav-line: #ece7e3;
+    --hero-bg:
+      radial-gradient(60% 50% at 18% 30%, #ffe1dc 0%, rgba(255, 225, 220, 0) 70%),
+      radial-gradient(50% 45% at 85% 20%, #e8eeff 0%, rgba(232, 238, 255, 0) 70%),
+      linear-gradient(180deg, #fff8f5 0%, #ffffff 100%);
+    --bento-green: linear-gradient(160deg, #eef7f0 0%, #f7fbf8 100%);
+    --bento-orange: linear-gradient(160deg, #fff4e6 0%, #fffaf3 100%);
+    --bento-blue: linear-gradient(160deg, #edf3fd 0%, #f7f9fe 100%);
+    --bento-purple: linear-gradient(160deg, #f3eefc 0%, #faf8fe 100%);
+    --shadow-chip: 0 16px 36px -12px rgba(14, 17, 22, 0.25);
+    --focus: #1565c0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --bg-soft: #1c1f24;
+      --surface: #1f2328;
+      --text: #eceef1;
+      --muted: #c3c9d2;      /* Secondary text on dark cards. */
+      --muted-2: #b6bec8;    /* Small text on dark cards; exceeds 4.5:1 on #1f2328. */
+      --line: #313740;
+      --chip-line: #353b44;
+      --link: #d5dae1;
+      --red: #ff8a80;  --red-soft: rgba(198, 40, 40, 0.2);
+      --blue: #9ab8ff; --blue-soft: rgba(29, 78, 216, 0.24);
+      --green: #7fd59a; --green-soft: rgba(27, 127, 59, 0.24);
+      --dark-btn: #eceef1; --dark-btn-text: #0e1116;
+      --nav-bg: rgba(31, 35, 40, 0.75); --nav-line: #353b44;
+      --hero-bg:
+        radial-gradient(60% 50% at 18% 30%, rgba(198, 40, 40, 0.16) 0%, rgba(198, 40, 40, 0) 70%),
+        radial-gradient(50% 45% at 85% 20%, rgba(29, 78, 216, 0.14) 0%, rgba(29, 78, 216, 0) 70%),
+        linear-gradient(180deg, #1a1214 0%, #14161a 100%);
+      --bento-green: var(--bg-soft);
+      --bento-orange: var(--bg-soft);
+      --bento-blue: var(--bg-soft);
+      --bento-purple: var(--bg-soft);
+      --shadow-chip: 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+      --focus: #90caf9;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65;
+    font-family: "IBM Plex Sans Thai", "Leelawadee UI", "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif; }
+  /* A safety net only: the chips are placed inside the stage and never rely on this. */
+  .page { overflow-x: hidden; overflow-x: clip; }
+  a { color: var(--link); }
+  a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+  .skip:focus { left: 16px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .nowrap { white-space: nowrap; }
+  body { word-break: normal; overflow-wrap: normal; }
+  :lang(th) { line-break: strict; }
+  img { max-width: 100%; }
+  svg { flex: none; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 600;
+    border-radius: 999px; min-height: 44px; padding: 10px 18px; }
+  .btn.primary { background: var(--accent); color: #ffffff; }
+  .btn.primary:hover { background: #b02020; color: #ffffff; }
+  .btn.dark { background: var(--dark-btn); color: var(--dark-btn-text); }
+  .btn.big { min-height: 56px; padding: 16px 34px; font-size: 18px; box-shadow: 0 12px 28px -10px #c62828; }
+
+  .store-badge { display: inline-flex; align-items: center; justify-content: center; }
+  .store-badge picture, .store-badge img { display: block; }
+  .store-badge img { height: 56px; width: auto; }
+  .store-badge:hover { opacity: 0.9; }
+  #hero-cta > .btn.big { line-height: 24px; }
+
+  /* Native buttons use the same styling as the download links. */
+  button.btn { border: 0; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
+  button.btn.big { font-size: 18px; }
+  .handoff-status:empty { display: none; }
+  .handoff-status { margin: 0; color: var(--muted); font-size: 14px; }
+  .handoff-copy { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+  .mobile-handoff-enabled .sticky .wrap { flex-wrap: wrap; }
+  .mobile-handoff-enabled .sticky .handoff-button { font-size: 14px; padding: 10px 14px; }
+  /* On phones the handoff line already names Windows 10 / 11; hide the desktop size/zip line to avoid saying it twice. */
+  .mobile-handoff-enabled #hero-cta .meta:not(.mobile-handoff) { display: none; }
+
+  /* Header: sits over the hero's background */
+  .top { position: relative; z-index: 5; }
+  .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px; }
+  .brand img { width: 30px; height: 30px; }
+  .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; background: var(--nav-bg);
+    border: 1px solid var(--nav-line); border-radius: 999px; padding: 4px; }
+  .menu a { text-decoration: none; color: var(--link); padding: 8px 14px; border-radius: 999px; }
+  .menu a:hover { background: var(--bg-soft); }
+  .menu a.btn { color: var(--dark-btn-text); padding: 10px 18px; }
+  .menu a.btn:hover { background: var(--dark-btn); opacity: 0.9; }
+  .help { position: relative; }
+  .help-toggle, .menu-toggle, .menu-close {
+    border: 0; background: transparent; color: var(--link); font: inherit; cursor: pointer; border-radius: 999px;
+  }
+  .help-toggle { display: flex; align-items: center; gap: 5px; padding: 8px 14px; }
+  .help-toggle:hover, .help-toggle[aria-expanded="true"], .menu-toggle:hover, .menu-close:hover { background: var(--bg-soft); }
+  .help-panel, .menu-sheet { display: none; }
+  .help-panel:not([hidden]) {
+    display: block; position: absolute; top: calc(100% + 10px); right: 0; transform: translateX(var(--help-shift, 0px));
+    width: min(560px, calc(100vw - 32px)); padding: 12px; border: 1px solid var(--line); border-radius: 20px;
+    background: var(--surface); box-shadow: 0 24px 48px -16px rgba(14, 17, 22, 0.25);
+  }
+  .help-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .help-links a { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 10px; line-height: 1.35; }
+  .help-links strong { color: var(--text); }
+  .help-links small { display: block; color: var(--muted-2); font-size: 13px; margin-top: 2px; }
+  .help-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; }
+  .faq-icon { background: var(--red-soft); color: var(--red); }
+  .guide-icon { background: var(--blue-soft); color: var(--blue); }
+  .report-icon { background: #fff3e0; color: #b45309; }
+  .privacy-icon { background: var(--green-soft); color: var(--green); }
+  .help-extra { display: flex; gap: 8px; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 13px; }
+  .help-extra a { color: var(--muted-2); padding: 6px 10px; }
+  @media (prefers-color-scheme: dark) {
+    .faq-icon { background: rgba(198, 40, 40, 0.18); }
+    .guide-icon { background: rgba(29, 78, 216, 0.18); }
+    .report-icon { background: rgba(180, 83, 9, 0.18); color: #ffbc70; }
+    .privacy-icon { background: rgba(27, 127, 59, 0.18); }
+  }
+
+  .menu-toggle, .menu-close { width: 44px; height: 44px; place-items: center; padding: 0; }
+  .menu-toggle { display: none; }
+  .menu-close { display: grid; }
+  body.menu-sheet-open { overflow: hidden; }
+  .menu-sheet:not([hidden]) {
+    position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column;
+    padding: 16px 24px 24px; background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .menu-sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .menu-sheet-links { margin: 24px 0; }
+  .menu-sheet-links a { display: block; padding: 9px 0; font-size: 20px; font-weight: 600; text-decoration: none; }
+  .menu-sheet-links a:hover { text-decoration: underline; }
+  .menu-sheet-help { margin: 8px 0; padding: 14px 0; border-block: 1px solid var(--line); }
+  .menu-sheet-help p { margin: 0; color: var(--muted-2); font-size: 14px; }
+  .menu-sheet-help a { font-size: 17px; font-weight: 400; }
+  .top a[aria-current="page"], .menu-sheet a[aria-current="page"] {
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .menu-sheet > .btn { flex: none; margin-top: auto; }
+
+  /* Hero */
+  .hero { position: relative; margin-top: -78px; padding: 120px 24px 56px; background: var(--hero-bg); }
+  .hero-text { max-width: 1160px; margin: 0 auto; text-align: center; }
+  .news { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--link); font-size: 14px;
+    background: var(--surface); border: 1px solid var(--nav-line); border-radius: 999px; padding: 6px 10px 6px 6px; box-shadow: 0 2px 8px rgba(14, 17, 22, 0.05); }
+  .news .ver { background: var(--accent); color: #ffffff; border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 13px; }
+  .hero h1 { margin: 18px auto 0; max-width: 860px; font-size: clamp(38px, 6.4vw, 68px); line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
+  .hero h1 .accent { color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .hero h1 .accent { color: #ff6b5e; } }
+  .hero .lead { margin: 14px auto 0; max-width: 620px; font-size: 19px; color: var(--muted); }
+  .cta { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .cta .meta { margin: 0; font-size: 14px; color: var(--muted-2); }
+  .cta .meta a { color: var(--muted-2); }
+  .cta .meta.zip a { color: var(--accent); font-weight: 600; }
+
+  /* The screenshot with chips around it. The stage's padding is the room the chips use: every chip sits inside
+     it (left/right 0-16px, bottom 8-44px), overlapping the picture but never past the edge of the screen. */
+  .stage { position: relative; max-width: 1240px; margin: 24px auto 0; padding: 36px clamp(96px, 11vw, 150px) 112px; }
+  .stage > .shot { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 16px;
+    border: 1px solid rgba(14, 17, 22, 0.08); box-shadow: 0 40px 80px -30px rgba(60, 20, 20, 0.35), 0 8px 20px -8px rgba(14, 17, 22, 0.12); }
+  .float-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface);
+    border: 1px solid var(--chip-line); border-radius: 14px; padding: 10px 14px 10px 10px; box-shadow: var(--shadow-chip); }
+  .float-chip .ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .float-chip b { display: block; font-weight: 600; font-size: 14px; line-height: 1.3; }
+  .float-chip small { display: block; font-size: 12px; color: var(--muted-2); line-height: 1.3; }
+  .float-chip.left { width: 196px; }
+  .float-chip.right { width: 212px; }
+  .float-chip.pill { z-index: 3; top: 12px; left: 50%; transform: translateX(-50%); gap: 8px; background: #0e1116; color: #ffffff; border: 0;
+    border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 12px 28px -10px rgba(14, 17, 22, 0.5); }
+  .float-chip.card { z-index: 3; display: block; padding: 10px; border-radius: 16px; box-shadow: 0 24px 48px -16px rgba(14, 17, 22, 0.3); }
+  .float-chip.card .crop { position: relative; }
+  .float-chip.card img { display: block; width: 100%; height: 118px; object-fit: cover; border-radius: 10px; }
+  .float-chip.card b { margin: 8px 4px 0; }
+  .float-chip.card small { margin: 0 4px 2px; line-height: 1.4; }
+  .c1 { left: 0; top: 11%; transform: rotate(-3deg); }
+  .c2 { left: 16px; top: 30%; transform: rotate(2deg); }
+  .c3 { left: 4px; top: 49%; transform: rotate(-2deg); }
+  .c4 { right: 0; top: 10%; transform: rotate(2deg); }
+  .c5 { right: 16px; top: 29%; transform: rotate(-2deg); }
+  .c6 { right: 4px; top: 48%; transform: rotate(2deg); }
+  .c7 { left: 2%; bottom: 8px; width: 260px; transform: rotate(2deg); }
+  .c7 img { object-position: 30% 50%; }
+  .c8 { left: 31%; bottom: 44px; width: 186px; transform: rotate(-2deg); }
+  .c9 { left: 52%; bottom: 36px; width: 176px; transform: rotate(2deg); }
+  .c10 { right: 2%; bottom: 8px; width: 220px; transform: rotate(-2deg); }
+  .c10 img { object-position: 50% 55%; }
+  .red .ico, .ico.red { background: var(--red-soft); } .red svg, .ico.red svg { stroke: var(--red); }
+  .blue .ico, .ico.blue { background: var(--blue-soft); } .blue svg, .ico.blue svg { stroke: var(--blue); }
+  .green .ico, .ico.green { background: var(--green-soft); } .green svg, .ico.green svg { stroke: var(--green); }
+  .float-chip.card .ico { display: none; } /* Only in the small layout below, where the picture is left out. */
+  /* Smaller laptops: the same chips, smaller, with the name only. */
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .float-chip { gap: 8px; padding: 7px 12px 7px 7px; }
+    .float-chip .ico { width: 30px; height: 30px; }
+    .float-chip.left, .float-chip.right { width: auto; }
+    .float-chip b { white-space: nowrap; }
+    .float-chip small { display: none; }
+    .c7 { width: 200px; } .c10 { width: 176px; } .c8, .c9 { width: auto; }
+    .float-chip.card { padding: 8px; }
+    .float-chip.card img { height: 84px; }
+    .float-chip.card b { margin: 6px 2px 0; font-size: 13px; }
+  }
+  /* Tablets and phones: no room around the picture, so the chips line up under it, grouped by colour
+     (PDF tasks, documents, drawings), with the "stays on your computer" pill above it. */
+  @media (max-width: 959px) {
+    .stage { padding: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .stage > .shot { flex: 0 0 100%; order: 0; margin: 8px 0 12px; }
+    .stage .float-chip { position: static; transform: none; width: auto; max-width: 100%; gap: 8px;
+      padding: 6px 14px 6px 6px; border-radius: 999px; box-shadow: none; }
+    .stage .float-chip small, .stage .float-chip.card .crop { display: none; }
+    .stage .float-chip b { margin: 0; font-size: 14px; }
+    .stage .float-chip .ico { display: flex; width: 30px; height: 30px; border-radius: 999px; }
+    .stage .float-chip.card { display: flex; align-items: center; }
+    .stage .float-chip.pill { order: -1; padding: 8px 16px; box-shadow: none; }
+    .stage .red { order: 1; } .stage .blue { order: 2; } .stage .green { order: 3; }
+    .legend { margin-top: 20px; }
+  }
+  .legend { max-width: 1160px; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 15px; color: var(--link); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 10px; height: 10px; border-radius: 5px; }
+  .legend strong { font-weight: 600; }
+  .dot-red { background: #c62828; } .dot-blue { background: #1d4ed8; } .dot-green { background: #1b7f3b; }
+
+  /* What it promises */
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 32px; }
+  .trust span { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-soft); border-radius: 999px; padding: 10px 18px; font-size: 15px; color: var(--link); }
+  .trust svg { stroke: var(--green); }
+
+  /* Promotional video */
+  .pv-eyebrow { margin: 0 0 8px; text-align: center; color: var(--red); font-weight: 700; }
+  .pv-player, .pv-chapters, .pv-footer { max-width: 960px; margin-inline: auto; }
+  .pv-player { position: relative; margin-top: 28px; }
+  .pv-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: 20px; background: #080a0e; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px rgba(8, 10, 14, .35); }
+  .pv-preview { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pv-vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 42%, rgba(8, 10, 14, .20) 100%); }
+  .pv-badge { position: absolute; top: 16px; left: 16px; padding: 5px 12px; border-radius: 999px;
+    background: rgba(8, 10, 14, .8); color: #fff; font-size: 14px; font-weight: 600; }
+  .pv-watch { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 12px 24px; min-height: 56px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+  .pv-watch-icon { display: grid; place-items: center; border-radius: 50%; width: 32px; height: 32px;
+    background: #fff; color: var(--accent); }
+  .pv-toggle { position: absolute; bottom: 16px; left: 16px; width: 44px; height: 44px;
+    border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%; background: rgba(8, 10, 14, .8);
+    color: #fff; font: inherit; cursor: pointer; display: grid; place-items: center; }
+  .pv-toggle[hidden], .pv-pause-icon, .pv-playing .pv-play-icon { display: none; }
+  .pv-play-icon, .pv-playing .pv-pause-icon { display: grid; place-items: center; }
+  .pv-chapters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+  .pv-chapter { display: flex; flex-direction: column; gap: 4px; padding: 8px; min-width: 0; text-align: left;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text);
+    font: inherit; cursor: pointer; transition: border-color .2s, background .2s; }
+  .pv-chapter:enabled:hover { border-color: var(--red); background: var(--bg-soft); }
+  .pv-chapter:disabled { cursor: default; }
+  .pv-chapter img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+  .pv-time { color: var(--red); font-size: 13px; font-weight: 700; }
+  .pv-name { font-size: 14px; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+  .pv-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+  .pv-footer p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 14px; }
+  .pv-footer svg { color: var(--green); }
+  .pv-footer a { color: var(--red); font-weight: 700; white-space: nowrap; }
+  .pv-dialog { width: min(1120px, 92vw); max-width: none; max-height: 92vh; padding: 0; border: 0;
+    border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-chip); }
+  .pv-dialog::backdrop { background: rgba(8, 10, 14, .86); }
+  .pv-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 16px; color: var(--text); font-weight: 600; }
+  .pv-close { min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--bg-soft); color: var(--text); font: inherit; cursor: pointer; }
+  .pv-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(92vh - 60px); background: #080a0e; }
+  @media (max-width: 719px) {
+    .pv-chapters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 136px;
+      overflow-x: auto; padding: 4px; scroll-snap-type: x proximity; }
+    .pv-chapter { scroll-snap-align: start; }
+    .pv-footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .pv-badge { display: none; }
+    .pv-toggle { bottom: 8px; left: 8px; }
+    .pv-watch { position: static; transform: none; width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 14px; font-size: 14px; }
+    .pv-watch-icon { width: 26px; height: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pv-chapter { transition: none; } }
+
+  /* Sections */
+  .section { padding-top: 112px; padding-bottom: 40px; }
+  .section h2 { margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+  .section .sub { margin: 12px auto 0; max-width: 600px; text-align: center; color: var(--muted); }
+
+  #tasks { padding-top: 36px; padding-bottom: 16px; }
+  .tasks { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .task { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+  .task .ico { grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .task h3 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+  .task p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  #tasks .more { margin-top: 6px; }
+  @media (max-width: 720px) {
+    .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .task { grid-template-columns: 28px minmax(0, 1fr); padding: 8px; gap: 6px; min-height: 60px; }
+    .task .ico { grid-row: auto; width: 28px; height: 28px; }
+    .task .ico svg { width: 20px; height: 20px; }
+    .task h3 { font-size: 14px; }
+    .task h3 .nowrap { white-space: normal; }
+    .task p { display: none; }
+  }
+  .more { margin-top: 20px; text-align: center; }
+  .more summary { display: inline-block; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; cursor: pointer; list-style: none; }
+  .more p { margin: 12px auto 0; max-width: 720px; font-size: 15px; color: var(--muted); }
+
+  .bento { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bento figure { margin: 0; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px; overflow: hidden; }
+  .bento .green-box { background: var(--bento-green); }
+  .bento .orange-box { background: var(--bento-orange); }
+  .bento .blue-box { background: var(--bento-blue); }
+  .bento .purple-box { background: var(--bento-purple); }
+  .bento figcaption b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .bento figcaption > span { display: block; margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .bento img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 40px -20px rgba(14, 17, 22, 0.3); }
+  .bento img.narrow { max-width: 400px; align-self: center; }
+
+  /* Install steps */
+  .steps { margin: 48px 0 0; padding: 0; list-style: none; display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .steps li { background: var(--bg-soft); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .steps .num { font-size: 14px; font-weight: 600; color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .steps .num { color: #ff8a80; } }
+  .steps .title { margin: 0; font-weight: 700; font-size: 20px; }
+  .steps .desc { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .steps .desc strong { color: var(--text); }
+  .file { margin-top: auto; background: var(--surface); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 24px -14px rgba(14, 17, 22, 0.25); }
+  .file img { width: 32px; height: 32px; }
+  .file p { margin: 0; font-size: 13px; color: var(--muted-2); }
+  .file p:first-child { font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .file div { min-width: 0; }
+  .steps li > img { margin-top: auto; display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 24px -14px rgba(14, 17, 22, 0.3); }
+  /* Windows' blue warning, drawn here (it stays blue in dark mode too). */
+  .smartscreen { margin-top: auto; background: #1f5fad; color: #ffffff; border-radius: 14px; padding: 16px; font-size: 13px; line-height: 1.5; box-shadow: 0 10px 24px -14px rgba(14, 17, 22, 0.35); }
+  .smartscreen p { margin: 6px 0 0; }
+  .smartscreen .head { margin: 0; font-size: 15px; font-weight: 600; }
+  .smartscreen .info { opacity: 0.88; }
+  .smartscreen .mark { display: inline-block; border: 2px solid #ffd84d; border-radius: 6px; padding: 1px 8px; }
+  .smartscreen .app { opacity: 0.88; }
+  .smartscreen .buttons { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .smartscreen .buttons span { border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 4px; padding: 4px 12px; }
+  .smartscreen .buttons .mark { border: 2px solid #ffd84d; border-radius: 4px; padding: 4px 12px; }
+  .after { margin: 28px auto 0; max-width: 720px; text-align: center; font-size: 15px; color: var(--muted); }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq-nav { margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .faq-nav a, .faq-nav button { text-decoration: none; font-size: 14px; color: var(--link); background: var(--bg-soft); border-radius: 999px; padding: 8px 16px; min-height: 44px; display: inline-flex; align-items: center; }
+  .faq h3 { margin: 40px 0 8px; font-size: 14px; font-weight: 600; color: var(--muted-2); letter-spacing: 0.02em; scroll-margin-top: 16px; }
+  .faq h3:first-of-type { margin-top: 48px; }
+  .faq details { border-top: 1px solid var(--line); padding: 16px 0; }
+  .faq details.last { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .faq .chev { flex: none; font-size: 22px; font-weight: 400; color: var(--muted-2); transition: transform 0.2s; }
+  .faq details[open] > summary .chev { transform: rotate(45deg); }
+  .faq details p { margin: 10px 0 0; color: var(--muted); }
+  .faq details p + p { margin-top: 8px; }
+  .faq details p.qr img, #support p.qr img { display: block; width: 210px; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #ffffff; }
+  .faq details strong { color: var(--text); }
+  .faq code { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 14px; overflow-wrap: anywhere; }
+
+  /* Support section; DOM order is retained on mobile. */
+  #support { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px;
+    padding-top: 28px; padding-bottom: 24px; scroll-margin-top: 24px; }
+  #support h2 { text-align: left; font-size: clamp(24px, 3vw, 32px); }
+  #support p { margin: 8px 0 0; color: var(--muted); }
+  #support .support-layout { display: flex; align-items: flex-start; gap: 16px; }
+  #support .support-thailand, #support .support-online { min-width: 0; }
+  #support .support-thailand { order: 0; }
+  #support .support-online { order: 1; }
+  #support h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+  #support p.qr { margin: 0; }
+  #support p.qr img { width: 120px; max-width: 100%; height: auto; }
+  #support .support-buttons { display: grid; gap: 8px; }
+  #support .support-button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 52px; padding: 8px 12px; border-radius: 10px; text-decoration: none; }
+  #support .support-logo { flex: 0 0 30px; width: 30px; height: 28px; }
+  #support .support-copy { min-width: 0; }
+  #support .support-name { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+  #support .support-copy small { display: block; font-size: 11px; line-height: 1.4; }
+  #support .support-kofi { background: #72A5F2; color: #202020; }
+  #support .support-kofi:hover { background: #6699E6; }
+  #support .support-kofi:active { background: #5A8DDA; }
+  #support .support-github { background: #BF3989; color: #ffffff; }
+  #support .support-github:hover { background: #A72F78; }
+  #support .support-github:active { background: #8E2866; }
+  @media (max-width: 720px) {
+    #support { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #support .support-layout { gap: 12px; }
+    #support .support-thailand { flex: 0 0 120px; }
+    #support .support-online { flex: 1; }
+    #support .support-button { padding: 8px; gap: 6px; }
+    #support .support-logo { flex-basis: 24px; width: 24px; }
+  }
+
+  /* Privacy policy */
+  #privacy { max-width: 820px; scroll-margin-top: 24px; }
+  #privacy.privacy-summary { max-width: 1160px; }
+  .privacy-page #privacy h1 { margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-align: center; overflow-wrap: normal; }
+  .privacy-page #privacy h2 { margin: 40px 0 12px; font-size: 21px; line-height: 1.4; font-weight: 600; letter-spacing: inherit; text-align: inherit; }
+  #privacy p { margin: 16px 0; color: var(--muted); }
+  .privacy-page #privacy h1 + p { text-align: center; font-size: 14px; color: var(--muted-2); }
+  #privacy ul, #privacy ol { margin: 16px 0; padding-left: 1.5em; color: var(--muted); }
+  #privacy li { margin: 8px 0; }
+  #privacy li > ul { margin: 8px 0; }
+  #privacy strong { color: var(--text); }
+  #privacy code { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 14px; overflow-wrap: anywhere; }
+  #privacy .table-scroll { max-width: 100%; overflow-x: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 12px; }
+  #privacy .table-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  #privacy table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; text-align: left; }
+  #privacy th, #privacy td { padding: 12px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  #privacy th { background: var(--bg-soft); color: var(--text); font-weight: 600; }
+  #privacy td { color: var(--muted); }
+  #privacy tbody tr:last-child td { border-bottom: 0; }
+
+  /* Closing band (dark in both themes), with a framed app screenshot on wide screens */
+  .final { padding-top: 72px; padding-bottom: 88px; }
+  .final-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr; align-items: center;
+    background: radial-gradient(70% 90% at 20% 0%, #3a1416 0%, #0e1116 60%); color: #ffffff; border-radius: 28px; }
+  .final-text { padding: 72px 32px; text-align: center; }
+  .final-text > img { width: 56px; height: 56px; }
+  .final-text h2 { margin: 16px 0 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
+  .final-text p { margin: 10px 0 0; color: #b8bec9; }
+  .final-text .btn { margin-top: 28px; background: #ffffff; color: #0e1116; min-height: 52px; padding: 14px 30px; }
+  .final-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+  .final-actions .btn { margin-top: 0; min-height: 56px; line-height: 28px; }
+  .final-actions .store-badge:focus-visible { outline-color: #90caf9; }
+  .final-meta { font-size: 14px; }
+  .final-meta a { color: #b8bec9; text-decoration: underline; text-underline-offset: 3px; }
+  .final-meta a:focus-visible { outline-color: #90caf9; }
+  .final-monitor { position: relative; width: min(84%, 540px); margin: 0 auto 56px;
+    padding: 9px; border-radius: 12px; background: #20242c; border: 1px solid #525866;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .35); }
+  .final-monitor img { display: block; width: 100%; height: auto; border-radius: 5px; }
+  .final-monitor::before { content: ""; position: absolute; top: 100%; left: 43%; width: 14%;
+    height: 22px; background: #525866; }
+  .final-monitor::after { content: ""; position: absolute; top: calc(100% + 22px); left: 32%;
+    width: 36%; height: 6px; border-radius: 4px; background: #69717f; }
+  @media (min-width: 900px) {
+    .final-box { grid-template-columns: 1.1fr 0.9fr; }
+    .final-monitor { margin: 0 auto 28px; }
+  }
+
+  /* Compare and guide pages */
+  .subpage { padding-top: 24px; padding-bottom: 64px; }
+  .breadcrumb { margin: 0 0 16px; font-size: 14px; color: var(--muted-2); }
+  .subpage h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.2; }
+  .subpage-lead { margin: 12px 0 24px; max-width: 68ch; color: var(--muted); }
+  .subpage-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .subpage-card { display: flex; flex-direction: column; align-items: flex-start; padding: 20px;
+    border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+  .subpage-card h2 { margin: 0; font-size: 21px; line-height: 1.35; }
+  .subpage-card p { margin: 8px 0 16px; color: var(--muted); }
+  .subpage-card .btn { margin-top: auto; text-align: center; }
+  .subpage-card .btn.outline { border: 1px solid var(--muted-2); }
+  .subpage-card .btn.outline:hover, .guide-card:hover { background: var(--bg-soft); }
+  .subpage-card.recommended { border: 2px solid var(--dark-btn); }
+  .subpage-card.upcoming { border-style: dashed; border-color: var(--muted-2); background: var(--bg-soft); color: var(--muted); }
+  .version-badge { margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; font-size: 13px;
+    background: var(--dark-btn); color: var(--dark-btn-text); }
+  .upcoming .version-badge { background: var(--surface); color: var(--muted); }
+  .compare-details { margin-top: 40px; }
+  .compare-details h2 { margin: 0 0 12px; }
+  .compare-table-scroll { overflow-x: auto; max-width: 100%; border-radius: 20px; }
+  .compare-table-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .compare-table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0;
+    border-radius: 20px; font-size: 15px; text-align: left; }
+  .compare-table th, .compare-table td { padding: 12px 16px; vertical-align: top;
+    border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .compare-table tr > :first-child { border-left: 1px solid var(--line); }
+  .compare-table thead th { border-top: 1px solid var(--line); background: var(--bg-soft); }
+  .compare-table thead th:first-child { border-top-left-radius: 20px; }
+  .compare-table thead th:last-child { border-top-right-radius: 20px; }
+  .compare-table tbody tr:last-child th { border-bottom-left-radius: 20px; }
+  .compare-table tbody tr:last-child td:last-child { border-bottom-right-radius: 20px; }
+  .compare-note { color: var(--muted); font-size: 15px; }
+  .final-box.support-band { display: block; margin-top: 40px; }
+  .support-band .final-text { max-width: 760px; margin-inline: auto; padding: 40px 24px; }
+  .support-band h2 { margin: 0; }
+  .support-band .final-text > p { max-width: 640px; margin: 10px auto 0; }
+  .support-band .platform-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px auto 0; padding: 0; list-style: none; }
+  .support-band .platform-chips li { display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; border-radius: 999px; padding: 6px 14px; color: #ffffff; font-size: 14px; line-height: 1.5; }
+  .support-band .platform-chips .available { color: #b7f2c5; border-color: #8bd9a0; }
+  .support-band .platform-chips .in-progress { color: #b9d5ff; border-color: #91baff; }
+  .support-band .platform-chips .needs-support { color: #c5cad3; border: 1px dashed #9da5b2; }
+  .support-band .final-text > p.support-band-note { margin-top: 16px; }
+  .guide-card { text-decoration: none; }
+  .guide-card h2 { text-decoration: underline; text-underline-offset: 3px; }
+  .guide-card span { margin-top: 4px; font-size: 14px; color: var(--muted-2); }
+  .guide-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--muted-2); }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer p { margin: 0; }
+  footer a { color: var(--muted-2); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer .lab { font-weight: 600; color: var(--text); }
+  footer .by { display: flex; align-items: center; gap: 12px; }
+  /* The team logo has navy lettering: a white tile keeps it readable in dark mode too. */
+  footer .lab-logo { flex: none; width: 48px; height: auto; background: #ffffff; border-radius: 10px; padding: 4px; }
+  footer .small { margin-top: 12px; font-size: 13px; }
+  footer .small p + p { margin-top: 6px; }
+
+  /* Download bar at the bottom, once the hero's button has scrolled away */
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+    transform: translateY(110%); transition: transform 0.25s ease; z-index: 20; }
+  .sticky.show { transform: none; }
+  .sticky .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .sticky img { width: 36px; height: 36px; }
+  .sticky .name { font-weight: 700; line-height: 1.2; }
+  .sticky .name small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .sticky .btn { margin-left: auto; }
+  @media (prefers-reduced-motion: reduce) { .sticky, .faq .chev { transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .menu .text { display: none; }
+    .menu-toggle { display: grid; }
+  }
+  @media (max-width: 720px) {
+    .top .wrap { padding-inline: 8px; gap: 4px; }
+    .top .brand { font-size: 15px; gap: 6px; }
+    .top .brand img { width: 24px; height: 24px; }
+    .menu { gap: 0; padding: 3px; font-size: 14px; }
+    .menu > a[hreflang] { padding-inline: 6px; }
+    .menu a.btn { padding-inline: 10px; }
+    .menu .handoff-button { font-size: 13px; padding-inline: 6px; }
+    .mobile-handoff-enabled .hero { margin-top: 0; padding-top: 40px; }
+    .mobile-handoff-enabled .btn.big { padding-left: 22px; padding-right: 22px; }
+    .mobile-handoff-enabled .sticky img { display: none; }
+    html[lang="en"] .hero .lead .nowrap { white-space: normal; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .section { padding-top: 64px; }
+    .bento { padding-top: 40px; grid-template-columns: 1fr; }
+    .final { padding-top: 56px; padding-bottom: 72px; }
+    .hero { padding: 105px 20px 48px; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .sticky .name small { display: none; }
+  }
+
+  /* Compact home page */
+  @media (min-width: 720px) {
+    #hero-cta { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    #hero-cta > .btn { min-height: 56px; }
+    #hero-cta > .meta, #hero-cta > .handoff-status { flex-basis: 100%; }
+  }
+  @media (max-width: 719px) {
+    .stage .c6, .legend { display: none; }
+    .trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .trust span { border-radius: 16px; padding: 10px; font-size: 14px; }
+    .trust svg { flex: none; }
+  }
+  .faq-nav button { border: 1px solid transparent; font-family: inherit; cursor: pointer; }
+  .faq-nav button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .faq [hidden] { display: none !important; }
+  .faq-more { display: flex; margin: 24px auto 0; background: var(--bg-soft); color: var(--text); }
+  .smartscreen { width: 100%; max-width: 250px; align-self: center; padding: 12px; font-size: 11px; line-height: 1.3; }
+  .smartscreen .head { font-size: 13px; }
+  .smartscreen .buttons { margin-top: 6px; gap: 4px; }
+  .smartscreen .buttons span, .smartscreen .buttons .mark { padding: 2px 5px; }
+  .bento figure:first-child img { margin-top: auto; flex: 1; min-height: 0; object-fit: cover; }
+  .bento figure:nth-child(3) img { min-height: 180px; flex: 1; object-fit: cover; }
+  .privacy-page { padding-bottom: 64px; }
+  .privacy-summary { display: flex; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .privacy-summary .privacy-shield { flex: none; color: var(--green); }
+  .privacy-summary h2 { font-size: 20px; text-align: left; }
+  #privacy.privacy-summary p { margin: 4px 0 0; font-size: 14px; color: var(--muted-2); }
+  .privacy-summary .btn { margin-left: auto; flex: none; }
+  @media (max-width: 720px) {
+    .privacy-summary { flex-wrap: wrap; gap: 10px; }
+    .privacy-summary > div { flex: 1 1 calc(100% - 42px); min-width: 0; }
+    .privacy-summary .btn { margin-left: 42px; }
+  }
+
+  #video { padding-top: 32px; padding-bottom: 16px; }
+  #video .pv-player, #video .pv-chapters, #video .pv-footer { max-width: 880px; }
+  #video .pv-player { margin-top: 12px; }
+  #video .pv-chapters { margin-top: 10px; gap: 8px; }
+  #video .pv-chapter { padding: 5px; gap: 2px; }
+  #video .pv-chapter img { width: 72px; max-width: 100%; }
+  #video .pv-name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  #video .pv-footer { margin-top: 10px; }
+  @media (max-width: 719px) {
+    #video .pv-chapters { grid-auto-columns: 116px; }
+  }
+</style>
+</head>
+<body data-page="compare">
+<a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+<div class="page">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" data-nav-page="home"><img src="../assets/img/icon.2f623f0b.png" alt="" width="128" height="128"> YRK PDF</a>
+    <nav class="menu" aria-label="เมนูหลัก">
+      <a class="text" href="../#tasks">ทำอะไรได้บ้าง</a>
+      <a class="text" href="../compare/" data-nav-page="compare">เลือกรุ่น</a>
+      <div class="text help">
+        <button type="button" class="text help-toggle" aria-expanded="false" aria-controls="help-panel">ช่วยเหลือ <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="help-panel" class="help-panel" hidden>
+          <div class="help-links">
+            <a href="../#faq">
+              <span class="help-icon faq-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4m.1 3h.01"/></svg></span>
+              <span><strong>คำถามที่พบบ่อย</strong><small>แยกหมวด ค้นหาคำตอบได้</small></span>
+            </a>
+            <a href="../guide/" data-nav-page="guide">
+              <span class="help-icon guide-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a5 5 0 0 0-4-2H3v15h5a5 5 0 0 1 4 2 5 5 0 0 1 4-2h5V4h-5a5 5 0 0 0-4 2v15"/></svg></span>
+              <span><strong>คู่มือการใช้งาน</strong><small>อ่านทีละขั้น พร้อมภาพ</small></span>
+            </a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd-H6KQaZ6cZFB6L73aECFCWo84fS7jO5z4AyMol7P8mzGuJQ/viewform">
+              <span class="help-icon report-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5zM8 10h8m-8 4h5"/></svg></span>
+              <span><strong>แจ้งปัญหา / ข้อเสนอแนะ</strong><small>แบบฟอร์มสั้น ไม่ต้องสมัคร</small></span>
+            </a>
+            <a href="../privacy/">
+              <span class="help-icon privacy-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span><strong>ความเป็นส่วนตัว</strong><small>เอกสารอยู่ในเครื่องคุณ ไม่อัปโหลด</small></span>
+            </a>
+          </div>
+          <div class="help-extra">
+            <a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases">ทุกรุ่นและสิ่งที่เปลี่ยน</a>
+            <a href="mailto:support@yrklab.com">support@yrklab.com</a>
+          </div>
+        </div>
+      </div>
+      <a class="text" href="../#support">สนับสนุน</a>
+      <a href="../en/compare/" hreflang="en" lang="en">EN</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-sheet" aria-label="เปิดเมนู"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn dark" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">ดาวน์โหลด</a>
+    </nav>
+  </div>
+</header>
+
+<div id="menu-sheet" class="menu-sheet" role="dialog" aria-modal="true" aria-label="เมนู" hidden>
+  <div class="menu-sheet-top">
+    <a class="brand" href="../" data-nav-page="home"><img src="../assets/img/icon.2f623f0b.png" alt="" width="128" height="128"> YRK PDF</a>
+    <button type="button" class="menu-close" aria-label="ปิดเมนู"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="menu-sheet-links">
+    <a href="../#tasks">ทำอะไรได้บ้าง</a>
+    <a href="../compare/" data-nav-page="compare">เลือกรุ่น</a>
+    <div class="menu-sheet-help">
+      <p>ช่วยเหลือ</p>
+      <a href="../#faq">คำถามที่พบบ่อย</a>
+      <a href="../guide/" data-nav-page="guide">คู่มือการใช้งาน</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd-H6KQaZ6cZFB6L73aECFCWo84fS7jO5z4AyMol7P8mzGuJQ/viewform">แจ้งปัญหา / ข้อเสนอแนะ</a>
+      <a href="../privacy/">ความเป็นส่วนตัว</a>
+    </div>
+    <a href="../#support">สนับสนุนผู้พัฒนา</a>
+  </div>
+  <a class="btn dark" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">ดาวน์โหลด</a>
+</div>
+<script>
+  (function () {
+    var header = document.querySelector(".top");
+    var help = header.querySelector(".help");
+    var helpToggle = help.querySelector(".help-toggle");
+    var panel = document.getElementById("help-panel");
+    var menuToggle = header.querySelector(".menu-toggle");
+    var sheet = document.getElementById("menu-sheet");
+    var firstLink = sheet.querySelector("a");
+    var desktop = window.matchMedia("(min-width: 901px)");
+
+    var currentPage = document.body.dataset.page;
+    document.querySelectorAll("[data-nav-page]").forEach(function (link) {
+      if (link.dataset.navPage === currentPage) link.setAttribute("aria-current", "page");
+    });
+
+    function positionPanel() {
+      panel.style.removeProperty("--help-shift");
+      var bounds = panel.getBoundingClientRect();
+      var rightLimit = document.documentElement.clientWidth - 16;
+      var shift = Math.max(16 - bounds.left, Math.min(0, rightLimit - bounds.right));
+      panel.style.setProperty("--help-shift", shift + "px");
+    }
+
+    function setHelp(open) {
+      panel.hidden = !open;
+      helpToggle.setAttribute("aria-expanded", String(open));
+      if (open) positionPanel();
+    }
+
+    function setSheet(open) {
+      sheet.hidden = !open;
+      menuToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("menu-sheet-open", open);
+      if (open) firstLink.focus();
+      else (desktop.matches ? helpToggle : menuToggle).focus();
+    }
+
+    helpToggle.addEventListener("click", function () { setHelp(panel.hidden); });
+    help.addEventListener("focusout", function (event) {
+      if (!help.contains(event.relatedTarget)) setHelp(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!help.contains(event.target)) setHelp(false);
+    });
+
+    menuToggle.addEventListener("click", function () { setSheet(true); });
+    sheet.addEventListener("click", function (event) {
+      if (event.target.closest("a[href], .menu-close, .handoff-button")) setSheet(false);
+    });
+    document.addEventListener("focusin", function (event) {
+      if (!sheet.hidden && !sheet.contains(event.target)) firstLink.focus();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        if (!sheet.hidden) {
+          event.preventDefault();
+          setSheet(false);
+        } else if (!panel.hidden) {
+          event.preventDefault();
+          setHelp(false);
+          helpToggle.focus();
+        }
+      }
+      if (event.key === "Tab" && !sheet.hidden) {
+        // The phone handoff replaces the last download link with a button.
+        var controls = sheet.querySelectorAll("a[href], button");
+        var last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === firstLink) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          firstLink.focus();
+        }
+      }
+    });
+    desktop.addEventListener("change", function () {
+      if (desktop.matches && !sheet.hidden) setSheet(false);
+      if (!desktop.matches) setHelp(false);
+    });
+    window.addEventListener("resize", function () {
+      if (!panel.hidden) positionPanel();
+    });
+  })();
+</script>
+
+
+<main id="main" class="wrap subpage">
+  <p class="breadcrumb"><a href="../">หน้าแรก</a> / เลือกรุ่น</p>
+  <h1>เลือกรุ่นที่เหมาะกับคุณ</h1>
+  <p class="subpage-lead">โปรแกรมเหมือนกันทุกรุ่น ความสามารถครบเท่ากัน ต่างกันแค่วิธีติดตั้งและวิธีอัปเดต ไม่แน่ใจ? เลือก Microsoft Store</p>
+  <div class="subpage-cards">
+    <article class="subpage-card recommended">
+      <span class="version-badge">แนะนำ</span>
+      <h2>Microsoft Store</h2>
+      <p>ไม่มีหน้าจอเตือนสีน้ำเงิน Store อัปเดตให้เอง</p>
+      <a class="btn dark" href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">ติดตั้งจาก Microsoft Store</a>
+    </article>
+    <article class="subpage-card">
+      <h2>ตัวติดตั้ง .exe</h2>
+      <p>มีไอคอนบนเดสก์ท็อปและเมนูเริ่ม โปรแกรมตรวจและติดตั้งอัปเดตเอง</p>
+      <a class="btn primary" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">ดาวน์โหลด .exe · 102 MB</a>
+    </article>
+    <article class="subpage-card">
+      <h2>แบบ zip (Portable)</h2>
+      <p>แตกไฟล์แล้วเปิดได้เลย เหมาะกับ USB หรือเครื่องที่จำกัดสิทธิ์</p>
+      <a class="btn outline" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Portable.zip">ดาวน์โหลด zip</a>
+    </article>
+    <article class="subpage-card upcoming">
+      <span class="version-badge">กำลังทำ</span>
+      <h2>รุ่นเว็บ</h2>
+      <p>ใช้ในเบราว์เซอร์ ไม่ต้องติดตั้ง</p>
+    </article>
+  </div>
+
+  <section class="compare-details" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">เทียบทีละเรื่อง</h2>
+    <div class="compare-table-scroll" role="region" aria-labelledby="compare-heading" tabindex="0">
+      <!-- Add the web version as a 4th column once its features are settled (docs/website-multipage-plan.md). -->
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">เรื่อง</th>
+            <th scope="col">Microsoft Store</th>
+            <th scope="col">ตัวติดตั้ง .exe</th>
+            <th scope="col">แบบ zip</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">วิธีติดตั้ง</th>
+            <td>กดติดตั้งใน Store</td>
+            <td>ดับเบิลคลิกไฟล์ .exe</td>
+            <td>แตกไฟล์แล้วเปิด</td>
+          </tr>
+          <tr>
+            <th scope="row">หน้าจอเตือนตอนเปิดครั้งแรก</th>
+            <td>ไม่มี</td>
+            <td>หน้าจอสีน้ำเงิน กด <a href="../#faq-smartscreen"><span lang="en">More info</span> แล้ว <span lang="en">Run anyway</span></a></td>
+            <td>กล่องเตือน “ไม่ทราบผู้เผยแพร่” กด <span lang="en">Run</span></td>
+          </tr>
+          <tr>
+            <th scope="row">การอัปเดต</th>
+            <td>Store อัปเดตให้</td>
+            <td>โปรแกรมอัปเดตเอง (ถ้าอนุญาต)</td>
+            <td>อัปเดตเองได้เหมือนตัวติดตั้ง</td>
+          </tr>
+          <tr>
+            <th scope="row">ไอคอนบนเดสก์ท็อปและเมนูเริ่ม</th>
+            <td>มี</td>
+            <td>มี</td>
+            <td>ไม่มี เปิดจากโฟลเดอร์</td>
+          </tr>
+          <tr>
+            <th scope="row">ความสามารถ</th>
+            <td>ครบทุกอย่าง</td>
+            <td>ครบทุกอย่าง</td>
+            <td>ครบทุกอย่าง</td>
+          </tr>
+          <tr>
+            <th scope="row">เอกสารของคุณ</th>
+            <td>อยู่ในเครื่อง ไม่อัปโหลด</td>
+            <td>อยู่ในเครื่อง ไม่อัปโหลด</td>
+            <td>อยู่ในเครื่อง ไม่อัปโหลด</td>
+          </tr>
+          <tr>
+            <th scope="row">ถอนการติดตั้ง</th>
+            <td>Settings → Apps (อาจลบลายเซ็น ตรายาง และการตั้งค่า ควรสำรองก่อน)</td>
+            <td>Settings → Apps</td>
+            <td>ลบโฟลเดอร์ทิ้ง</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">ใช้ .exe หรือ zip อยู่แล้ว ติดตั้งรุ่น Store เพิ่มได้ ลายเซ็น ตรายาง และการตั้งค่าตามไปด้วย · <a href="../#faq-install">คำถามเรื่องการติดตั้งทั้งหมด</a></p>
+  </section>
+
+  <section class="final-box support-band">
+    <div class="final-text">
+      <h2>แผนพัฒนาสำหรับ Mac, iPhone/iPad และ Android</h2>
+      <p>ขณะนี้เรากำลังพัฒนารุ่นเว็บ ส่วนรุ่น Mac, iPhone/iPad และ Android อยู่ในแผนระยะถัดไป ซึ่งต้องใช้อุปกรณ์ทดสอบ บัญชีนักพัฒนา และเวลาพัฒนาเพิ่มเติม การสนับสนุนจากผู้ใช้จะช่วยให้แผนนี้เริ่มต้นได้</p>
+      <ul class="platform-chips" aria-label="สถานะแต่ละแพลตฟอร์ม">
+        <li class="available"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>Windows · พร้อมใช้</li>
+        <li class="in-progress"><svg viewBox="0 0 20 20" width="10" height="10" aria-hidden="true" fill="currentColor"><circle cx="10" cy="10" r="5"/></svg>รุ่นเว็บ · กำลังพัฒนา</li>
+        <li class="needs-support">Android · <span class="nowrap">อยู่ในแผน</span></li>
+        <li class="needs-support">Mac · <span class="nowrap">อยู่ในแผน</span></li>
+        <li class="needs-support">iPhone/iPad · <span class="nowrap">อยู่ในแผน</span></li>
+      </ul>
+      <p class="support-band-note">ทุกรุ่นใช้งานฟรีและมีความสามารถครบเท่ากัน ไม่มีฟีเจอร์ที่สงวนไว้เฉพาะผู้สนับสนุน</p>
+      <a class="btn" href="../#support">สนับสนุนโครงการ</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <p class="by"><img class="lab-logo" src="../assets/img/yrk-lab.88ff360a.png" alt="" width="202" height="192" loading="lazy" decoding="async"><span>YRK PDF (เดิมชื่อ YRK Easy PDF) · ฟรีแวร์โดย <span class="lab">YRK LAB</span> · <span lang="en">Your Reliable Kit</span></span></p>
+      <div class="links">
+        <a href="https://github.com/YR-KEN426/YRK-PDF">โอเพนซอร์ส (Apache 2.0)</a>
+        <a href="../privacy/">นโยบาย<span class="nowrap">ความเป็นส่วนตัว</span></a>
+        <a href="../#support">สนับสนุน<span class="nowrap">ผู้พัฒนา</span></a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd-H6KQaZ6cZFB6L73aECFCWo84fS7jO5z4AyMol7P8mzGuJQ/viewform">แจ้งปัญหา / ข้อเสนอแนะ</a>
+        <a href="mailto:support@yrklab.com">support@yrklab.com</a>
+        <a href="../guide/">คู่มือการใช้งาน</a>
+        <a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases"><span class="nowrap">ทุกรุ่น</span></a>
+      </div>
+    </div>
+    <div class="small">
+      <p>YRK PDF ให้ใช้ฟรีตามสภาพที่เป็นอยู่ (as is) โดยไม่มีการรับประกันใด ๆ ตามสัญญาอนุญาต Apache-2.0 โปรดตรวจผลลัพธ์ทุกครั้งก่อนนำไปใช้หรือส่งต่อ คุณต้องมีสิทธิ์ในเอกสาร รูป<span class="nowrap">ลายเซ็น</span> และตรายางที่ใช้กับ<span class="nowrap">โปรแกรม</span>นี้</p>
+      <p>ชื่อ YRK, YRK LAB, YRK PDF และไอคอน ไม่อยู่ในสัญญาอนุญาต รุ่นที่ดัดแปลงต้องใช้ชื่อและไอคอนของตัวเอง <span class="nowrap">ดาวน์โหลด</span>รุ่นทางการจาก pdf.yrklab.com หรือ Microsoft Store เท่านั้น</p>
+      <p><a href="../guide/YRK-PDF-Guide-th.pdf#nameddest=legal">ข้อกฎหมายและข้อจำกัด</a> · <a href="https://github.com/YR-KEN426/YRK-PDF/blob/main/LICENSE">สัญญาอนุญาต Apache-2.0</a> · <a href="https://github.com/YR-KEN426/YRK-PDF/blob/main/THIRD-PARTY-NOTICES.md">ส่วนประกอบโอเพนซอร์ส</a> · ฟอนต์ IBM Plex Sans Thai ใช้ตาม <a href="https://github.com/YR-KEN426/YRK-PDF/blob/main/licenses/ibm-plex-sans-thai/OFL.txt">SIL Open Font License 1.1</a></p>
+    </div>
+  </div>
+</footer>
+
+
+</div>
+</body>
+</html>
