@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YRK PDF – โปรแกรม PDF ฟรีสำหรับ Windows</title>
-<meta name="description" content="YRK PDF โปรแกรมฟรีสำหรับ Windows ใช้อ่าน เซ็น กรอกฟอร์ม และจัดการ PDF รวมถึงออกใบกำกับภาษี e-Tax และเปิดแบบ DWG ได้">
+<title>YRK PDF – โปรแกรม PDF ฟรี ภาษาไทย แก้ไข รวม แยก เซ็น PDF</title>
+<meta name="description" content="YRK PDF โปรแกรม PDF ฟรีสำหรับ Windows แก้ข้อความไทยและอังกฤษ รวม/แยกหน้า เซ็นเอกสาร เปิด DWG และทำงานในเครื่องโดยไม่อัปโหลดเอกสาร">
 <link rel="icon" type="image/png" href="assets/img/icon.2f623f0b.png">
+<meta name="google-site-verification" content="BLOYOehsbeFhuZFK0j_hlPPC2OTW9Ryad4FF1iaf9Q4">
 <link rel="canonical" href="https://pdf.yrklab.com/">
 <link rel="alternate" hreflang="th" href="https://pdf.yrklab.com/">
 <link rel="alternate" hreflang="en" href="https://pdf.yrklab.com/en/">
@@ -13,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YRK PDF">
 <meta property="og:locale" content="th_TH">
-<meta property="og:title" content="YRK PDF – โปรแกรม PDF ฟรีสำหรับ Windows">
-<meta property="og:description" content="YRK PDF โปรแกรมฟรีสำหรับ Windows ใช้อ่าน เซ็น กรอกฟอร์ม และจัดการ PDF รวมถึงออกใบกำกับภาษี e-Tax และเปิดแบบ DWG ได้">
+<meta property="og:title" content="YRK PDF – โปรแกรม PDF ฟรี ภาษาไทย แก้ไข รวม แยก เซ็น PDF">
+<meta property="og:description" content="YRK PDF โปรแกรม PDF ฟรีสำหรับ Windows แก้ข้อความไทยและอังกฤษ รวม/แยกหน้า เซ็นเอกสาร เปิด DWG และทำงานในเครื่องโดยไม่อัปโหลดเอกสาร">
 <meta property="og:url" content="https://pdf.yrklab.com/">
 <meta property="og:image" content="https://pdf.yrklab.com/og-th.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,9 +24,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Source of the Thai download page (the English one is en\index.html). build\build-site.ps1 puts in the
      shared style.css and the pictures, and writes docs\release-repo\site\index.html for GitHub Pages. -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansThai-Regular.03505089.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansThai-Bold.c65640f0.woff2" crossorigin>
 <style>
-  /* Design B: light hero with floating feature chips in three colours (PDF tasks red, documents blue,
-     drawing review green), task cards, two picture boxes, install steps, grouped FAQ, dark closing band. */
+  /* Split home hero, task cards, install steps, grouped FAQ and closing band. */
   /* IBM Plex Sans Thai (SIL Open Font License, fonts\IBM-Plex-OFL.txt), served with the site assets. */
   @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; font-display: swap; src: url("assets/fonts/IBMPlexSansThai-Regular.03505089.woff2") format("woff2"); }
   @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; font-display: swap; src: url("assets/fonts/IBMPlexSansThai-Medium.8249537d.woff2") format("woff2"); }
@@ -39,7 +41,6 @@
     --muted: #4a5160;        /* 8.1:1 on white */
     --muted-2: #5b6270;      /* 6.4:1 on white */
     --line: #eceef1;
-    --chip-line: #f0edea;
     --link: #2e343e;
     --accent: #c62828;       /* white text on it: 5.6:1 */
     --red: #c62828;  --red-soft: #fdecec;
@@ -67,7 +68,6 @@
       --muted: #c3c9d2;      /* Secondary text on dark cards. */
       --muted-2: #b6bec8;    /* Small text on dark cards; exceeds 4.5:1 on #1f2328. */
       --line: #313740;
-      --chip-line: #353b44;
       --link: #d5dae1;
       --red: #ff8a80;  --red-soft: rgba(198, 40, 40, 0.2);
       --blue: #9ab8ff; --blue-soft: rgba(29, 78, 216, 0.24);
@@ -90,7 +90,6 @@
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65;
     font-family: "IBM Plex Sans Thai", "Leelawadee UI", "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif; }
-  /* A safety net only: the chips are placed inside the stage and never rely on this. */
   .page { overflow-x: hidden; overflow-x: clip; }
   a { color: var(--link); }
   a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
@@ -201,76 +200,63 @@
   .hero .lead { margin: 14px auto 0; max-width: 620px; font-size: 19px; color: var(--muted); }
   .cta { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .cta .meta { margin: 0; font-size: 14px; color: var(--muted-2); }
-  .cta .meta a { color: var(--muted-2); }
+  .cta .meta a { color: var(--muted-2); white-space: nowrap; }
   .cta .meta.zip a { color: var(--accent); font-weight: 600; }
 
-  /* The screenshot with chips around it. The stage's padding is the room the chips use: every chip sits inside
-     it (left/right 0-16px, bottom 8-44px), overlapping the picture but never past the edge of the screen. */
-  .stage { position: relative; max-width: 1240px; margin: 24px auto 0; padding: 36px clamp(96px, 11vw, 150px) 112px; }
-  .stage > .shot { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 16px;
-    border: 1px solid rgba(14, 17, 22, 0.08); box-shadow: 0 40px 80px -30px rgba(60, 20, 20, 0.35), 0 8px 20px -8px rgba(14, 17, 22, 0.12); }
-  .float-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface);
-    border: 1px solid var(--chip-line); border-radius: 14px; padding: 10px 14px 10px 10px; box-shadow: var(--shadow-chip); }
-  .float-chip .ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-  .float-chip b { display: block; font-weight: 600; font-size: 14px; line-height: 1.3; }
-  .float-chip small { display: block; font-size: 12px; color: var(--muted-2); line-height: 1.3; }
-  .float-chip.left { width: 196px; }
-  .float-chip.right { width: 212px; }
-  .float-chip.pill { z-index: 3; top: 12px; left: 50%; transform: translateX(-50%); gap: 8px; background: #0e1116; color: #ffffff; border: 0;
-    border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 12px 28px -10px rgba(14, 17, 22, 0.5); }
-  .float-chip.card { z-index: 3; display: block; padding: 10px; border-radius: 16px; box-shadow: 0 24px 48px -16px rgba(14, 17, 22, 0.3); }
-  .float-chip.card .crop { position: relative; }
-  .float-chip.card img { display: block; width: 100%; height: 118px; object-fit: cover; border-radius: 10px; }
-  .float-chip.card b { margin: 8px 4px 0; }
-  .float-chip.card small { margin: 0 4px 2px; line-height: 1.4; }
-  .c1 { left: 0; top: 11%; transform: rotate(-3deg); }
-  .c2 { left: 16px; top: 30%; transform: rotate(2deg); }
-  .c3 { left: 4px; top: 49%; transform: rotate(-2deg); }
-  .c4 { right: 0; top: 10%; transform: rotate(2deg); }
-  .c5 { right: 16px; top: 29%; transform: rotate(-2deg); }
-  .c6 { right: 4px; top: 48%; transform: rotate(2deg); }
-  .c7 { left: 2%; bottom: 8px; width: 260px; transform: rotate(2deg); }
-  .c7 img { object-position: 30% 50%; }
-  .c8 { left: 31%; bottom: 44px; width: 186px; transform: rotate(-2deg); }
-  .c9 { left: 52%; bottom: 36px; width: 176px; transform: rotate(2deg); }
-  .c10 { right: 2%; bottom: 8px; width: 220px; transform: rotate(-2deg); }
-  .c10 img { object-position: 50% 55%; }
+  .hero-layout { max-width: 1360px; margin-inline: auto; display: grid; gap: 28px; }
+  .hero-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+  .hero-privacy svg { color: var(--green); }
+  .hero-slideshow { min-width: 0; }
+  .hero-frame { position: relative; aspect-ratio: 1280 / 820; overflow: hidden; border-radius: 16px;
+    background: var(--surface); border: 1px solid rgba(14, 17, 22, 0.08);
+    box-shadow: 0 40px 80px -30px rgba(60, 20, 20, 0.35), 0 8px 20px -8px rgba(14, 17, 22, 0.12); }
+  .hero-frame img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    opacity: 1; transition: opacity 400ms ease; }
+  .hero-frame img:not([src]) { visibility: hidden; }
+  .hero-frame img[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+  .hero-description { display: flex; align-items: center; gap: 4px; margin-top: 12px; min-height: 52px; }
+  .hero-caption { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+  .hero-toggle, .hero-pills button { font: inherit; cursor: pointer; color: var(--text); }
+  .hero-toggle { display: none; flex: none; width: 44px; height: 44px; padding: 0; border: 0;
+    margin-left: -18px; color: var(--muted); background: transparent; place-items: center; }
+  .hero-toggle:hover { color: var(--text); }
+  .hero-toggle svg { width: 14px; height: 14px; }
+  .hero-toggle .play-icon, .hero-toggle.paused .pause-icon { display: none; }
+  .hero-toggle.paused .play-icon { display: block; }
+  .hero-pills { position: relative; display: none; gap: 4px; margin-top: 8px; padding: 4px; overflow-x: auto; }
+  .hero-slideshow.enhanced .hero-pills { display: flex; }
+  .hero-pills button { flex: none; border: 1px solid transparent; min-height: 44px; border-radius: 999px;
+    padding: 0 12px; background: transparent; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .hero-pills button[aria-pressed="true"] { background: var(--dark-btn); color: var(--dark-btn-text); }
+  @media (min-width: 720px) and (prefers-reduced-motion: no-preference) {
+    .hero-slideshow.enhanced .hero-toggle { display: grid; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-frame img { transition: none; }
+  }
+  @media (min-width: 960px) {
+    .hero { padding-top: 100px; }
+    .hero-layout { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); align-items: center; }
+    .hero-text { text-align: left; margin: 0 0 112px; }
+    .hero h1 { font-size: clamp(32px, 3.3vw, 46px); }
+    #hero-cta { align-items: flex-start; }
+    .hero-privacy { justify-content: flex-start; }
+    .hero-pills { flex-wrap: wrap; }
+  }
+  @media (min-width: 1200px) and (max-height: 700px) {
+    .hero { padding-top: 92px; }
+    .hero-layout { max-width: 1110px; }
+    .hero-pills button { padding-inline: 8px; }
+  }
+  @media (width < 960px) {
+    /* Room for three lines, so the page below does not jump as captions change. */
+    .hero-description { min-height: 76px; }
+    .hero-caption { text-align: center; width: 100%; }
+  }
+
   .red .ico, .ico.red { background: var(--red-soft); } .red svg, .ico.red svg { stroke: var(--red); }
   .blue .ico, .ico.blue { background: var(--blue-soft); } .blue svg, .ico.blue svg { stroke: var(--blue); }
   .green .ico, .ico.green { background: var(--green-soft); } .green svg, .ico.green svg { stroke: var(--green); }
-  .float-chip.card .ico { display: none; } /* Only in the small layout below, where the picture is left out. */
-  /* Smaller laptops: the same chips, smaller, with the name only. */
-  @media (min-width: 960px) and (max-width: 1199px) {
-    .float-chip { gap: 8px; padding: 7px 12px 7px 7px; }
-    .float-chip .ico { width: 30px; height: 30px; }
-    .float-chip.left, .float-chip.right { width: auto; }
-    .float-chip b { white-space: nowrap; }
-    .float-chip small { display: none; }
-    .c7 { width: 200px; } .c10 { width: 176px; } .c8, .c9 { width: auto; }
-    .float-chip.card { padding: 8px; }
-    .float-chip.card img { height: 84px; }
-    .float-chip.card b { margin: 6px 2px 0; font-size: 13px; }
-  }
-  /* Tablets and phones: no room around the picture, so the chips line up under it, grouped by colour
-     (PDF tasks, documents, drawings), with the "stays on your computer" pill above it. */
-  @media (max-width: 959px) {
-    .stage { padding: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .stage > .shot { flex: 0 0 100%; order: 0; margin: 8px 0 12px; }
-    .stage .float-chip { position: static; transform: none; width: auto; max-width: 100%; gap: 8px;
-      padding: 6px 14px 6px 6px; border-radius: 999px; box-shadow: none; }
-    .stage .float-chip small, .stage .float-chip.card .crop { display: none; }
-    .stage .float-chip b { margin: 0; font-size: 14px; }
-    .stage .float-chip .ico { display: flex; width: 30px; height: 30px; border-radius: 999px; }
-    .stage .float-chip.card { display: flex; align-items: center; }
-    .stage .float-chip.pill { order: -1; padding: 8px 16px; box-shadow: none; }
-    .stage .red { order: 1; } .stage .blue { order: 2; } .stage .green { order: 3; }
-    .legend { margin-top: 20px; }
-  }
-  .legend { max-width: 1160px; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 15px; color: var(--link); }
-  .legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .legend i { width: 10px; height: 10px; border-radius: 5px; }
-  .legend strong { font-weight: 600; }
-  .dot-red { background: #c62828; } .dot-blue { background: #1d4ed8; } .dot-green { background: #1b7f3b; }
 
   /* What it promises */
   .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 32px; }
@@ -284,6 +270,7 @@
   .pv-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden;
     border-radius: 20px; background: #080a0e; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px rgba(8, 10, 14, .35); }
   .pv-preview { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pv-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .pv-vignette { position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse at center, transparent 42%, rgba(8, 10, 14, .20) 100%); }
   .pv-badge { position: absolute; top: 16px; left: 16px; padding: 5px 12px; border-radius: 999px;
@@ -356,6 +343,16 @@
   .more summary { display: inline-block; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; cursor: pointer; list-style: none; }
   .more p { margin: 12px auto 0; max-width: 720px; font-size: 15px; color: var(--muted); }
 
+  .features-scroll { margin-top: 40px; max-width: 100%; overflow-x: auto; }
+  .features-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .features-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; text-align: left; }
+  .features-table caption { padding-bottom: 16px; font-size: 24px; font-weight: 700; text-align: left; }
+  .features-table th, .features-table td { padding: 12px 16px; border: 1px solid var(--line); vertical-align: top; }
+  .features-table th { font-weight: 600; color: var(--text); }
+  .features-table thead th { background: var(--bg-soft); }
+  .features-table tbody th { width: 24%; }
+  .features-table td { color: var(--muted); }
+
   .bento { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .bento figure { margin: 0; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px; overflow: hidden; }
   .bento .green-box { background: var(--bento-green); }
@@ -392,6 +389,9 @@
   .smartscreen .buttons span { border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 4px; padding: 4px 12px; }
   .smartscreen .buttons .mark { border: 2px solid #ffd84d; border-radius: 4px; padding: 4px 12px; }
   .after { margin: 28px auto 0; max-width: 720px; text-align: center; font-size: 15px; color: var(--muted); }
+  .install-exe { margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; }
+  .install-exe h3 { margin: 24px 0 0; text-align: center; font-size: 22px; }
+  .install-exe .steps { margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 
   /* FAQ */
   .faq { max-width: 820px; }
@@ -401,10 +401,10 @@
   .faq h3:first-of-type { margin-top: 48px; }
   .faq details { border-top: 1px solid var(--line); padding: 16px 0; }
   .faq details.last { border-bottom: 1px solid var(--line); }
-  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; }
+  .faq summary, .install-exe summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  .faq .chev { flex: none; font-size: 22px; font-weight: 400; color: var(--muted-2); transition: transform 0.2s; }
-  .faq details[open] > summary .chev { transform: rotate(45deg); }
+  .faq .chev, .install-exe .chev { flex: none; font-size: 22px; font-weight: 400; color: var(--muted-2); transition: transform 0.2s; }
+  .faq details[open] > summary .chev, .install-exe[open] > summary .chev { transform: rotate(45deg); }
   .faq details p { margin: 10px 0 0; color: var(--muted); }
   .faq details p + p { margin-top: 8px; }
   .faq details p.qr img, #support p.qr img { display: block; width: 210px; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #ffffff; }
@@ -564,7 +564,7 @@
   .sticky .name { font-weight: 700; line-height: 1.2; }
   .sticky .name small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
   .sticky .btn { margin-left: auto; }
-  @media (prefers-reduced-motion: reduce) { .sticky, .faq .chev { transition: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .sticky, .faq .chev, .install-exe .chev { transition: none; } html { scroll-behavior: auto; } }
 
   @media (max-width: 900px) {
     .menu .text { display: none; }
@@ -582,7 +582,7 @@
     .mobile-handoff-enabled .btn.big { padding-left: 22px; padding-right: 22px; }
     .mobile-handoff-enabled .sticky img { display: none; }
     html[lang="en"] .hero .lead .nowrap { white-space: normal; }
-    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps, .install-exe .steps { grid-template-columns: minmax(0, 1fr); }
     .section { padding-top: 64px; }
     .bento { padding-top: 40px; grid-template-columns: 1fr; }
     .final { padding-top: 56px; padding-bottom: 72px; }
@@ -592,19 +592,13 @@
   }
 
   /* Compact home page */
-  @media (min-width: 720px) {
-    #hero-cta { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-    #hero-cta > .btn { min-height: 56px; }
-    #hero-cta > .meta, #hero-cta > .handoff-status { flex-basis: 100%; }
-  }
   @media (max-width: 719px) {
-    .stage .c6, .legend { display: none; }
     .trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .trust span { border-radius: 16px; padding: 10px; font-size: 14px; }
     .trust svg { flex: none; }
   }
   .faq-nav button { border: 1px solid transparent; font-family: inherit; cursor: pointer; }
-  .faq-nav button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .faq-nav button[aria-pressed="true"] { border-color: var(--accent); color: var(--red); }
   .faq [hidden] { display: none !important; }
   .faq-more { display: flex; margin: 24px auto 0; background: var(--bg-soft); color: var(--text); }
   .smartscreen { width: 100%; max-width: 250px; align-self: center; padding: 12px; font-size: 11px; line-height: 1.3; }
@@ -636,8 +630,266 @@
   @media (max-width: 719px) {
     #video .pv-chapters { grid-auto-columns: 116px; }
   }
+
+  /* Feature landing pages */
+  .task-link { grid-column: 2; font-size: 13px; color: var(--red); overflow-wrap: anywhere; }
+  .feature-page .cta { align-items: flex-start; }
+  .feature-platform { margin: 0; color: var(--muted); font-size: 14px; }
+  .feature-screenshot { display: block; width: 100%; max-width: 960px; height: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 12px; }
+  .feature-section { margin-top: 28px; }
+  .feature-section h2 { font-size: 24px; margin: 0 0 12px; }
+  .feature-section li { margin-bottom: 6px; }
+  .feature-related { margin-top: 24px; overflow-wrap: anywhere; }
 </style>
 <script>if (/^#privacy(?:-|$)/.test(location.hash)) location.replace("/privacy/" + location.hash);</script>
+<script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "SoftwareApplication",
+    "name":  "YRK PDF",
+    "alternateName":  "YRK Easy PDF",
+    "applicationCategory":  "BusinessApplication",
+    "operatingSystem":  "Windows 10, Windows 11 (64-bit)",
+    "softwareVersion":  "2.0.2",
+    "downloadUrl":  "https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe",
+    "installUrl":  "https://apps.microsoft.com/detail/9NSVPM7NG1QW",
+    "offers":  {
+                   "@type":  "Offer",
+                   "price":  "0",
+                   "priceCurrency":  "THB"
+               },
+    "url":  "https://pdf.yrklab.com/",
+    "image":  "https://pdf.yrklab.com/og-th.jpg",
+    "inLanguage":  "th",
+    "description":  "YRK PDF โปรแกรม PDF ฟรีสำหรับ Windows แก้ข้อความไทยและอังกฤษ รวม/แยกหน้า เซ็นเอกสาร เปิด DWG และทำงานในเครื่องโดยไม่อัปโหลดเอกสาร",
+    "publisher":  {
+                      "@type":  "Organization",
+                      "name":  "YRK LAB"
+                  }
+}
+</script>
+<script type="application/ld+json">{
+    "@context":  "https://schema.org",
+    "@type":  "FAQPage",
+    "mainEntity":  [
+                       {
+                           "@type":  "Question",
+                           "name":  "ฟรีจริงไหม มีค่าใช้จ่ายแอบแฝงหรือเปล่า",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ฟรีจริงทุกความสามารถ ไม่มีรุ่นเสียเงิน ไม่มีรุ่นทดลองที่หมดอายุ ไม่มีโฆษณา และไม่ต้องใส่บัตรเครดิตหรือสมัครบัญชี"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ใช้ในบริษัทหรือในงานได้ไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ได้ ใช้ได้ฟรีทั้งส่วนตัว ในงาน และในบริษัท ติดตั้งได้ไม่จำกัดจำนวนเครื่อง ถ้าเครื่องบริษัทติดตั้งไฟล์ .exe ไม่ได้ ลองติดตั้งจาก Microsoft Store หรือใช้รุ่นพกพา (Portable) บางบริษัทปิดทั้งสองทาง ให้ถามฝ่าย IT ก่อน"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ใช้กับ Mac หรือมือถือได้ไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ตอนนี้รองรับเฉพาะคอมพิวเตอร์ Windows 10 และ 11 แบบ 64 บิต"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ต่างจาก Adobe Acrobat อย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "Adobe Acrobat Reader ใช้ฟรี อ่าน คอมเมนต์ กรอกฟอร์ม และเซ็นเอกสารได้ ส่วนการแก้ข้อความ แปลง PDF เป็น Word หรือ Excel และรวมไฟล์ ต้องใช้ Acrobat Standard หรือ Acrobat Pro ซึ่งเป็นแบบสมัครสมาชิกรายเดือนหรือรายปี YRK PDF ทำงานเหล่านี้ได้ฟรี ไม่ต้องสมัครสมาชิก และทำงานในเครื่องโดยไม่อัปโหลดเอกสาร แต่ตอนนี้ใช้ได้เฉพาะ Windows ขณะที่ Acrobat มีบน Mac มือถือ และเว็บด้วย และ YRK PDF ไม่ได้มีทุกความสามารถของ Acrobat ข้อมูลของ Adobe ตรวจจากหน้าเว็บของ Adobe เมื่อธันวาคม 2569 อาจเปลี่ยนได้ · Adobe และ Acrobat เป็นเครื่องหมายการค้าของ Adobe · YRK PDF ไม่เกี่ยวข้องกับ Adobe"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ต้องต่ออินเทอร์เน็ตไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ไม่ต้อง ทุกความสามารถใช้แบบออฟไลน์ได้ ยกเว้น OCR ภาษาที่ยังไม่มีในเครื่อง ซึ่งต้องต่ออินเทอร์เน็ตครั้งแรกเพื่อดาวน์โหลดไฟล์ภาษา นอกจากนั้นใช้อินเทอร์เน็ตเฉพาะตอนตรวจอัปเดต (ถ้าอนุญาต) และประทับเวลาลายเซ็นดิจิทัล (ถ้าเลือก)"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ติดตั้งแบบไหนดี",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ตัวติดตั้ง .exe: สร้างไอคอนบนเดสก์ท็อปและเมนูเริ่ม โปรแกรมตรวจและติดตั้งอัปเดตเอง (ถ้าอนุญาต) รุ่นพกพา (Portable): โหลดเป็นไฟล์ zip แตกไฟล์แล้วเปิดได้เลย เหมาะกับ USB หรือเครื่องที่ไม่อยากติดตั้งอะไรเพิ่ม เลิกใช้ก็ลบโฟลเดอร์ทิ้ง อัปเดตเองได้เหมือนตัวติดตั้ง Microsoft Store: ติดตั้งผ่าน Store ไม่มีหน้าจอเตือนสีน้ำเงิน Store เป็นผู้อัปเดตให้"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ใช้รุ่นจากเว็บอยู่แล้ว ย้ายไป Microsoft Store ได้ไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ได้ ติดตั้งรุ่น Store เพิ่มได้เลย รุ่น Store จะใช้ลายเซ็น ตรายาง และการตั้งค่าชุดเดิม ไม่ต้องตั้งใหม่ ถ้าไม่ใช้รุ่นเว็บแล้วก็ถอนออกได้ ตัวถอนการติดตั้งจะถามก่อน ให้เลือกเก็บข้อมูลไว้ จะติดตั้งไว้ทั้งสองรุ่นก็ได้ แต่จะมีไอคอน YRK PDF สองอันในเมนูเริ่ม"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ทำไมตอนติดตั้งขึ้นหน้าจอสีน้ำเงิน “Windows ให้การปกป้องพีซีของคุณแล้ว”",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "หน้าจอนี้มาจาก Microsoft Defender SmartScreen ซึ่งเตือนโปรแกรมที่ยังไม่มี “ใบรับรองผู้เผยแพร่” (code signing) ใบรับรองนี้ต้องซื้อรายปี โปรแกรมฟรีจากผู้พัฒนารายเล็กจึงมักยังไม่มี Windows จึงแสดงว่า “ผู้เผยแพร่ที่ไม่รู้จัก” การเตือนนี้ไม่ได้แปลว่าพบไวรัส ถ้าดาวน์โหลดจากหน้านี้หรือจาก github.com/YR-KEN426 กด “ข้อมูลเพิ่มเติม” แล้ว “ยืนยันการเรียกใช้” ได้ (Windows ภาษาอังกฤษ: More info แล้ว Run anyway) ถ้าได้ไฟล์มาจากที่อื่น เช่น ส่งต่อกันในแชต อย่าเปิด ให้ดาวน์โหลดใหม่จากหน้านี้ ถ้าไม่อยากเห็นหน้าจอนี้ ติดตั้งจาก Microsoft Store แทนได้ รุ่น Store ผ่านการตรวจของ Microsoft แล้ว จึงไม่มีคำเตือนนี้ โปรแกรมเหมือนกันทุกอย่าง ต่างกันที่วิธีอัปเดต: รุ่น Store ให้ Store อัปเดตให้"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ตรวจสอบไฟล์ก่อนติดตั้งอย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "1. สแกนไวรัส: คลิกขวาที่ไฟล์ แล้วเลือก “Scan with Microsoft Defender” (Windows 11 อยู่ใน “Show more options”) 2. เทียบลายนิ้วมือไฟล์ (SHA-256): เปิด PowerShell ในโฟลเดอร์ที่ดาวน์โหลด พิมพ์ Get-FileHash .\\YRK.EasyPdf-win-Setup.exe แล้วเทียบกับค่า sha256 ในหน้ารายละเอียดรุ่นล่าสุด ถ้าตรงกัน แปลว่าเป็นไฟล์เดียวกับที่เราเผยแพร่"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "โปรแกรมแอนตี้ไวรัสของฉันเตือน ทำอย่างไรดี",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "หยุดติดตั้งก่อน ตรวจว่าดาวน์โหลดจากหน้านี้และค่า SHA-256 ตรงกัน แล้วแจ้งเราพร้อมชื่อโปรแกรมแอนตี้ไวรัส ชื่อภัยคุกคามที่แสดง และรุ่นของไฟล์ เราจะตรวจสอบและตอบกลับ"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ทำไมติดตั้งได้โดยไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "โปรแกรมติดตั้งเฉพาะในบัญชีผู้ใช้ของคุณ (โฟลเดอร์ AppData) ไม่แตะไฟล์ระบบและไม่ขอสิทธิ์ผู้ดูแลระบบ ส่วน Microsoft Visual C++ Runtime ที่ OCR ต้องใช้มีมาในโฟลเดอร์โปรแกรมแล้ว"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "เอกสารของฉันถูกส่งไปที่ไหนหรือเปล่า",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ไม่ เอกสารเปิดและแก้ในเครื่องของคุณเท่านั้น ไม่ส่งให้บริการ AI หรือคลาวด์ (OCR ทำในเครื่อง) ไม่เก็บสถิติการใช้งาน รายละเอียดดูได้ในโปรแกรม: ตั้งค่า → ความเป็นส่วนตัวและความปลอดภัย"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "อัปเดตอัตโนมัติปลอดภัยไหม ถ้ามีคนปลอมอัปเดตล่ะ",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "อัปเดตทุกครั้งเซ็นด้วยกุญแจของผู้พัฒนา และโปรแกรมจะติดตั้งเฉพาะอัปเดตที่ลายเซ็นตรงกับกุญแจที่ฝังไว้ ถ้ามีคนแก้ไฟล์อัปเดต ลายเซ็นจะไม่ตรงและโปรแกรมจะไม่ติดตั้ง รุ่นจาก Microsoft Store อัปเดตผ่าน Store เท่านั้น"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "รวมหลายไฟล์ หรือแยกบางหน้าออกมา ทำอย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "เปิดโปรแกรม เลือก “รวม PDF” หรือ “แยก PDF” จากหน้าแรก แล้วเลือกไฟล์ ผลลัพธ์บันทึกเป็นไฟล์ใหม่ ไฟล์เดิมไม่เปลี่ยน"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "แก้ข้อความในไฟล์ PDF ได้แค่ไหน",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "แก้ข้อความไทยและอังกฤษ เลือกฟอนต์และขนาดได้ เหมาะกับการแก้คำหรือบรรทัดสั้นๆ ไม่เหมาะกับการจัดหน้าใหม่ทั้งหน้า"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "แปลงเป็น Word แล้วได้แต่รูป ไม่ได้ข้อความ",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "มักเป็นไฟล์สแกน ซึ่งในไฟล์มีแต่ภาพ ให้ทำ OCR ก่อน แล้วค่อยแปลงเป็น Word หรือ Excel การแปลงได้ผลดีที่สุดกับเอกสารที่มีข้อความจริง OCR อาจอ่านผิดได้ ควรตรวจชื่อ ตัวเลข วันที่ และจำนวนเงินทุกครั้งก่อนนำไปใช้"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ลายเซ็นที่บันทึกไว้เก็บที่ไหน ปลอดภัยไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ถ้าเลือกเก็บไว้ใช้ครั้งหน้า ลายเซ็นจะถูกเข้ารหัสและเก็บในเครื่องนี้เท่านั้น"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ลายเซ็นธรรมดา กับลายเซ็น Digital ID ต่างกันอย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ลายเซ็นธรรมดาคือภาพลายมือชื่อวางบนเอกสาร ส่วน Digital ID ยืนยันตัวผู้เซ็น และตรวจพบได้ถ้ามีคนแก้เอกสารหลังเซ็น ผลทางกฎหมายตาม พ.ร.บ.ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ ขึ้นกับวิธีเซ็นและใบรับรองที่ใช้ ถ้าต้องการความน่าเชื่อถือสูง ให้ใช้ใบรับรองจากผู้ให้บริการออกใบรับรอง (CA) และถามผู้รับก่อนว่ายอมรับลายเซ็นแบบใด"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ใบกำกับภาษี e-Tax จากโปรแกรมนี้ ใช้ส่งจริงได้เลยไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "โปรแกรมสร้างไฟล์ PDF/A-3 ที่มี XML ตามแบบของกรมสรรพากร และ XML ตัวอย่างผ่านการตรวจโครงสร้างบนเว็บ etax.rd.go.th แล้ว แต่ก่อนใช้จริงต้องสมัครใช้ระบบ e-Tax กับกรมสรรพากรก่อน และ XML ในรุ่นนี้ยังไม่ได้เซ็นแบบ XAdES แยกต่างหาก ควรตรวจ XML ของคุณเองและทดสอบก่อนส่งจริง ขั้นตอนอยู่ในคู่มือ สถานะของ e-Tax ใน YRK PDF ทำตามมาตรฐาน ETDA ขมธอ. 3-2560 เวอร์ชัน 2.0 ไฟล์ XML ตัวอย่างผ่านการตรวจโครงสร้างที่หน้าตรวจสอบของกรมสรรพากร ยังไม่เคยทดสอบส่งจริงในระบบ e-Tax Invoice ไม่ได้รับการรับรองจากกรมสรรพากร YRK PDF ไม่ใช่ผู้ให้บริการ e-Tax Invoice ผู้ใช้ต้องตรวจไฟล์และรับผิดชอบการส่งเอง"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ปิดทับข้อมูลลับแล้ว ไฟล์เดิมจะหายไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ไม่หาย ผลลัพธ์บันทึกเป็นไฟล์ใหม่ และข้อมูลที่ปิดทับจะถูกลบออกจริงในไฟล์ใหม่นั้น ไฟล์เดิมไม่เปลี่ยน ข้อความและภาพที่อยู่ใต้กรอบจะถูกลบออกจากไฟล์ ส่วน bookmark, คุณสมบัติเอกสาร (Properties) และข้อความแทนภาพจะถูกลบออกทั้งไฟล์ บางหน้าอาจถูกแปลงเป็นภาพ ตรวจไฟล์ผลลัพธ์ก่อนส่งต่อทุกครั้ง"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "เปิดไฟล์ AutoCAD ได้จริงไหม ต้องมี AutoCAD ด้วยหรือเปล่า",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "เปิดไฟล์ .dwg และ .dxf ได้โดยตรง ไม่ต้องมี AutoCAD พร้อมเลเยอร์และสเกล แบบที่ใช้ฟอนต์หรือวัตถุพิเศษบางอย่างอาจแสดงต่างจาก AutoCAD เล็กน้อย"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "วัดอะไรบนแบบได้บ้าง",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "วัดระยะ ระยะตามเส้น และพื้นที่ ตามสเกลของแบบ และนับจำนวนสิ่งของบนแบบ เช่น ดวงไฟ เต้ารับ วัดผิดก็ลากมุมแก้ หรือกด Ctrl+Z ย้อนกลับได้"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ส่งแบบให้คนที่ไม่มีโปรแกรม CAD ได้ไหม",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ได้ บันทึกเป็น PDF แล้วส่งต่อได้เลย Layout แต่ละแผ่นจะกลายเป็นหน้า PDF ตามสเกลจริง"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "อัปเดตโปรแกรมอย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ถ้าอนุญาตให้ตรวจหาอัปเดต โปรแกรมจะดาวน์โหลดรุ่นใหม่ให้เอง แล้วขึ้นปุ่ม “รีสตาร์ทเพื่ออัปเดต” จะไม่ติดตั้งอะไรจนกว่าคุณจะกด หรือดาวน์โหลดตัวติดตั้งจากหน้านี้ใหม่ก็ได้ รุ่นจาก Microsoft Store: Store อัปเดตให้ตามการตั้งค่าของ Store โปรแกรมไม่ติดต่อ GitHub เอง รุ่น 1.1.3 และเก่ากว่า ปุ่มนี้จะถูกหน้าแรกบังอยู่ ถ้าไม่เห็นปุ่ม ให้เปิดไฟล์ PDF สักไฟล์แล้วรอประมาณครึ่งนาที ปุ่มจะขึ้นด้านบน"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ถอนการติดตั้งอย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ไปที่ Windows Settings → Apps แล้วเลือก YRK PDF → Uninstall ส่วนรุ่นพกพา (Portable) ลบโฟลเดอร์ทิ้งได้เลย รุ่นจาก Microsoft Store ถอนได้ที่เดียวกัน แต่อาจลบลายเซ็น ตรายาง และการตั้งค่าที่บันทึกไว้ไปด้วย ควรสำรองก่อนที่ ตั้งค่า → ความเป็นส่วนตัวและความปลอดภัย → สำรองข้อมูล (ถ้าเคยใช้รุ่นจากเว็บมาก่อน ข้อมูลจะอยู่ในโฟลเดอร์ของรุ่นเว็บและไม่ถูกลบ)"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "อยากสนับสนุนผู้พัฒนา ทำได้อย่างไร",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ร่วมสนับสนุนได้ตามความสมัครใจ ด้วยพร้อมเพย์, Ko-fi หรือ GitHub Sponsors ดูช่องทางทั้งหมดที่ สนับสนุนผู้พัฒนา"
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "ใช้แล้วติดปัญหา หรืออยากให้เพิ่มฟีเจอร์ แจ้งที่ไหน",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "ในโปรแกรม: ช่วยเหลือ → ข้อเสนอแนะและแจ้งปัญหา หรือผ่านแบบฟอร์มความคิดเห็น (ไม่ต้องล็อกอิน) หรืออีเมล support@yrklab.com"
+                                              }
+                       }
+                   ]
+}</script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -679,7 +931,7 @@
       <a class="text" href="#support">สนับสนุน</a>
       <a href="en/" hreflang="en" lang="en">EN</a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-sheet" aria-label="เปิดเมนู"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <a class="btn dark" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">ดาวน์โหลด</a>
+      <a class="btn dark" href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">ติดตั้งจาก Store</a>
     </nav>
   </div>
 </header>
@@ -701,7 +953,7 @@
     </div>
     <a href="#support">สนับสนุนผู้พัฒนา</a>
   </div>
-  <a class="btn dark" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">ดาวน์โหลด</a>
+  <a class="btn dark" href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">ติดตั้งจาก Store</a>
 </div>
 <script>
   (function () {
@@ -793,60 +1045,51 @@
 
 <main id="main">
 <section class="hero" id="top">
+  <div class="hero-layout">
   <div class="hero-text">
     <a class="news" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest">
-      <span class="ver">รุ่น 2.0.1</span> ดูว่ามีอะไรใหม่
+      <span class="ver">รุ่น 2.0.2</span> ดูว่ามีอะไรใหม่
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
     </a>
     <h1>อ่าน แก้ไข <span class="nowrap">และเซ็น PDF</span><br><span class="accent">ด้วยเมนู<span class="nowrap">ภาษาไทย</span></span></h1>
-    <p class="lead"><span class="nowrap">งาน PDF งานเอกสาร</span> <span class="nowrap">และตรวจงานเขียนแบบ</span><br><span class="nowrap">จบใน<span class="nowrap">โปรแกรม</span>เดียว</span> <span class="nowrap">ฟรีสำหรับ Windows</span></p>
+    <p class="lead">YRK PDF (เดิมชื่อ YRK Easy PDF) คือ<span class="nowrap">โปรแกรม PDF</span> ฟรีสำหรับ Windows ทำงาน PDF <span class="nowrap">งานเอกสาร</span> และตรวจ<span class="nowrap">งานเขียนแบบ</span>ได้จบใน<span class="nowrap">โปรแกรมเดียว</span></p>
     <div class="cta" id="hero-cta">
-      <a class="btn primary big" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span class="nowrap">ดาวน์โหลด</span>ฟรี
-      </a>
       <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW" class="store-badge">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/img/badge/store-th-light.2868dfe1.svg">
           <img src="assets/img/badge/store-th-dark.8ff1bd2d.svg" alt="ติดตั้งจาก Microsoft Store" width="161" height="44">
         </picture>
       </a>
-      <p class="meta">Windows 10 / 11 · 102 MB · <a href="#download">ตัวเลือกอื่น</a></p>
+      <p class="meta">Windows 10 / 11 (64 บิต) · หรือโหลดไฟล์ <a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">.exe</a> รุ่น 2.0.2 (102 MB) · <a href="#download">รุ่นพกพา</a></p>
     </div>
+    <p class="hero-privacy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>เอกสารอยู่ในเครื่องคุณ ไม่อัปโหลด</p>
   </div>
 
-  <div class="stage">
-    <img class="shot" src="assets/img/main.200b6bf9.jpg" alt="หน้าต่างโปรแกรม YRK PDF เปิดใบเสนอราคาภาษาไทย" width="1280" height="820" fetchpriority="high">
-
-    <div class="float-chip pill">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7ee2a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      เอกสารอยู่ในเครื่องคุณ ไม่อัปโหลด
+  <div class="hero-slideshow">
+    <div class="hero-frame">
+      <img src="assets/img/dwg-measure.27927f9a.jpg" srcset="assets/img/dwg-measure-720.22aeba8f.jpg 720w, assets/img/dwg-measure.27927f9a.jpg 1280w" sizes="(max-width: 720px) calc(100vw - 42px), (width < 960px) calc(100vw - 50px), (min-width: 1200px) and (max-height: 700px) 669px, (min-width: 1408px) 824px, calc(62vw - 49.12px)" alt="หน้าต่าง YRK PDF วัดพื้นที่บนแบบบ้าน DWG" width="1280" height="820" fetchpriority="high" aria-hidden="false">
+      <img data-src="assets/img/hero/edit.588e41f5.jpg" data-srcset="assets/img/hero/edit-720.c0037274.jpg 720w, assets/img/hero/edit.588e41f5.jpg 1280w" sizes="(max-width: 720px) calc(100vw - 42px), (width < 960px) calc(100vw - 50px), (min-width: 1200px) and (max-height: 700px) 669px, (min-width: 1408px) 824px, calc(62vw - 49.12px)" alt="แก้ข้อความไทยและเลือกฟอนต์ในเอกสาร" width="1280" height="820" decoding="async" aria-hidden="true">
+      <img data-src="assets/img/hero/copy.b22ba685.jpg" data-srcset="assets/img/hero/copy-720.504b9a54.jpg 720w, assets/img/hero/copy.b22ba685.jpg 1280w" sizes="(max-width: 720px) calc(100vw - 42px), (width < 960px) calc(100vw - 50px), (min-width: 1200px) and (max-height: 700px) 669px, (min-width: 1408px) 824px, calc(62vw - 49.12px)" alt="หน้าต่างประทับตราสำเนาถูกต้อง" width="1280" height="820" decoding="async" aria-hidden="true">
+      <img data-src="assets/img/hero/etax.eed8248e.jpg" data-srcset="assets/img/hero/etax-720.7dd86b55.jpg 720w, assets/img/hero/etax.eed8248e.jpg 1280w" sizes="(max-width: 720px) calc(100vw - 42px), (width < 960px) calc(100vw - 50px), (min-width: 1200px) and (max-height: 700px) 669px, (min-width: 1408px) 824px, calc(62vw - 49.12px)" alt="หน้าต่างใบกำกับภาษี e-Tax" width="1280" height="820" decoding="async" aria-hidden="true">
+      <img data-src="assets/img/hero/sign.db1c6798.jpg" data-srcset="assets/img/hero/sign-720.a2181a21.jpg 720w, assets/img/hero/sign.db1c6798.jpg 1280w" sizes="(max-width: 720px) calc(100vw - 42px), (width < 960px) calc(100vw - 50px), (min-width: 1200px) and (max-height: 700px) 669px, (min-width: 1408px) 824px, calc(62vw - 49.12px)" alt="หน้าต่างเซ็นเอกสารด้วย Digital ID" width="1280" height="820" decoding="async" aria-hidden="true">
+      <img data-src="assets/img/home.5b9dfc84.jpg" data-srcset="assets/img/home-720.8820cc04.jpg 720w, assets/img/home.5b9dfc84.jpg 1280w" sizes="(max-width: 720px) calc(100vw - 42px), (width < 960px) calc(100vw - 50px), (min-width: 1200px) and (max-height: 700px) 669px, (min-width: 1408px) 824px, calc(62vw - 49.12px)" alt="หน้าแรก YRK PDF พร้อมรายการเครื่องมือ" width="1280" height="820" decoding="async" aria-hidden="true">
     </div>
-
-    <div class="float-chip left red c1"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6H8z"/><path d="M4 14h7v6H4zM13 14h7v6h-7z"/><path d="M12 10v2"/></svg></span>
-      <span><b>รวม PDF</b><small>3 ไฟล์ → 1 ไฟล์</small></span></div>
-
-    <div class="float-chip right blue c4"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span>
-      <span><b>PDF → Word / Excel</b><small>ตารางยังเป็นตาราง</small></span></div>
-    <div class="float-chip right blue c6"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M8 10h8M8 14h5"/></svg></span>
-      <span><b>OCR ไฟล์สแกน</b><small>ค้นหาข้อความได้</small></span></div>
-
-    <div class="float-chip card green c7">
-      <span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h8V4"/><path d="M12 12v8"/></svg></span>
-      <div class="crop"><img src="assets/img/dwg-chip.b65c962c.jpg" alt="" width="520" height="256"></div>
-      <b>ตรวจแบบ .dwg ได้เลย</b><small>วัดระยะ วัดพื้นที่ ไม่ต้องมี AutoCAD</small>
+    <div class="hero-description">
+      <button type="button" class="hero-toggle" aria-label="หยุดสไลด์" data-pause="หยุดสไลด์" data-play="เล่นสไลด์">
+        <svg class="pause-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <svg class="play-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2v12l10-6z"/></svg>
+      </button>
+      <p class="hero-caption" aria-live="off">เปิดแบบ DWG แล้ววัดระยะ วัดพื้นที่ และนับจำนวนได้ทันที ไม่ต้องมี AutoCAD</p>
     </div>
-    <div class="float-chip card blue c10">
-      <span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 4-8 7-8s2 6 5 6 3-3 6-3"/><path d="M3 21h18"/></svg></span>
-      <div class="crop"><img src="assets/img/sign-draw.b84ff814.jpg" alt="" width="566" height="583"></div>
-      <b>เซ็นชื่อด้วยเมาส์</b><small>วางตรงไหนก็ได้บนเอกสาร</small>
+    <div class="hero-pills" role="group" aria-label="เลือกภาพสไลด์">
+      <button type="button" aria-pressed="true" data-caption="เปิดแบบ DWG แล้ววัดระยะ วัดพื้นที่ และนับจำนวนได้ทันที ไม่ต้องมี AutoCAD">ตรวจแบบ DWG</button>
+      <button type="button" aria-pressed="false" data-caption="แก้คำหรือบรรทัดสั้นๆ ในเอกสารไทย สระและวรรณยุกต์ไม่ลอย เลือกฟอนต์และขนาดได้">แก้ข้อความไทย</button>
+      <button type="button" aria-pressed="false" data-caption="ประทับสำเนาถูกต้องพร้อมชื่อและวันที่ ไม่ต้องพิมพ์ออกมาเซ็นแล้วสแกนกลับ">สำเนาถูกต้อง</button>
+      <button type="button" aria-pressed="false" data-caption="กรอกข้อมูลแล้วได้ใบกำกับภาษีเป็น PDF/A-3 พร้อม XML">ใบกำกับภาษี e-Tax</button>
+      <button type="button" aria-pressed="false" data-caption="เซ็นด้วย Digital ID แล้วตรวจได้ว่าเอกสารไม่ถูกแก้หลังเซ็น">เซ็นชื่อ</button>
+      <button type="button" aria-pressed="false" data-caption="รวม แยก แปลงไฟล์ OCR และงานอื่นๆ เลือกได้จากหน้าแรกของโปรแกรม">เครื่องมือทั้งหมด</button>
     </div>
   </div>
-
-  <div class="legend">
-    <span><i class="dot-red"></i><strong>งาน PDF</strong> รวม แยก บีบอัด</span>
-    <span><i class="dot-blue"></i><strong>งานเอกสาร</strong> เซ็น ประทับ แปลงไฟล์ OCR</span>
-    <span><i class="dot-green"></i><strong>ตรวจ<span class="nowrap">งานเขียนแบบ</span></strong> DWG วัดระยะ เลเยอร์</span>
   </div>
 </section>
 
@@ -863,7 +1106,8 @@
   <p class="sub">ภาพทั้งหมดอัดจากหน้าจอโปรแกรมจริง เปิดแบบ DWG แก้ข้อความไทย เซ็นเอกสาร ออกใบกำกับภาษี และ OCR</p>
   <div class="pv-player">
     <div class="pv-frame">
-      <video class="pv-preview" src="assets/img/video/th-preview.7b57dcf8.mp4" poster="assets/img/video/th-poster.bce91d32.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <video class="pv-preview" src="assets/img/video/th-preview.7b57dcf8.mp4" data-poster="assets/img/video/th-poster.bce91d32.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <noscript><img class="pv-poster" src="assets/img/video/th-poster.bce91d32.jpg" width="1280" height="720" alt="" loading="lazy"></noscript>
       <span class="pv-badge">ตัวอย่างสั้น ไม่มีเสียง</span>
       <span class="pv-vignette" aria-hidden="true"></span>
       <button type="button" class="pv-toggle" aria-label="เล่นคลิปตัวอย่าง" data-play="เล่นคลิปตัวอย่าง" data-pause="หยุดคลิปตัวอย่าง" hidden>
@@ -931,7 +1175,7 @@
   <p class="sub">เปิด<span class="nowrap">โปรแกรม</span> เลือกงานจากหน้าแรก แล้วเลือกไฟล์ ไม่ต้องหาเมนู</p>
   <div class="tasks">
     <div class="task red"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="9" rx="1"/><rect x="14" y="4" width="7" height="9" rx="1"/><path d="M6.5 17v3M17.5 17v3M6.5 20h11"/></svg></span>
-      <h3>รวม แยก หรือจัดหน้า</h3><p>รวมไฟล์ หมุนและสลับหน้า</p></div>
+      <h3>รวม แยก หรือจัดหน้า</h3><p>รวมไฟล์ หมุนและสลับหน้า</p><a class="task-link" href="pdf-editor/">ดูวิธีใช้</a></div>
     <div class="task blue"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 4-8 7-8s2 6 5 6 3-3 6-3"/><path d="M3 21h18"/></svg></span>
       <h3>เซ็นชื่อบนเอกสาร</h3><p>วาด พิมพ์ หรือใช้รูปลายเซ็น</p></div>
     <div class="task blue"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 11h8M9 14h6"/></svg></span>
@@ -941,7 +1185,7 @@
     <div class="task blue"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
       <h3>กรอกฟอร์ม แก้คำผิด</h3><p>กรอกฟอร์มและแก้ข้อความ</p></div>
     <div class="task green"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h8V4"/><path d="M12 12v8"/></svg></span>
-      <h3>ตรวจ<span class="nowrap">งานเขียนแบบ</span></h3><p>เปิด DWG วัดระยะและพื้นที่</p></div>
+      <h3>ตรวจ<span class="nowrap">งานเขียนแบบ</span></h3><p>เปิด DWG วัดระยะและพื้นที่</p><a class="task-link" href="dwg-viewer/">ดูวิธีใช้</a></div>
     <div class="task blue"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
       <h3>ออก<span class="nowrap">ใบกำกับภาษี</span> e-Tax</h3><p>สร้าง PDF/A-3 พร้อม XML</p></div>
     <div class="task blue"><span class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v15h15"/><path d="M3 6h15v15"/></svg></span>
@@ -953,12 +1197,31 @@
     <summary>ดูความสามารถอื่นทั้งหมด</summary>
     <p>ค้นหาข้อความ · OCR ไฟล์สแกน · จับภาพบางส่วนของหน้า · ไฮไลต์และคอมเมนต์ · สร้างฟอร์ม · ใส่รหัสผ่าน · แก้ เซ็น และลบข้อมูลในไฟล์ที่มีรหัสผ่าน · ปิดทับข้อมูลลับถาวร · แยกไฟล์ตามบุ๊กมาร์ก · แปลงเป็น PowerPoint · บีบอัดไฟล์ · PDF/A · เปรียบเทียบเอกสาร · ลายน้ำ · เลขหน้า · ทำหลายไฟล์พร้อมกัน · <span class="nowrap">ลายเซ็น</span> Digital ID · ตรายาง · <span class="nowrap">จำนวนเงิน</span>เป็น<span class="nowrap">ตัวหนังสือ</span> · พิมพ์หลายหน้าต่อแผ่นและหนังสือเล่ม · กู้งานคืนเมื่อ<span class="nowrap">โปรแกรม</span>ปิดไปก่อนบันทึก</p>
   </details>
+  <div class="features-scroll" role="region" aria-labelledby="features-caption" tabindex="0">
+    <table class="features-table">
+      <caption id="features-caption">สรุปความสามารถ</caption>
+      <thead>
+        <tr><th scope="col">งาน</th><th scope="col">ทำอะไรได้</th><th scope="col">ข้อควรรู้</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">รวม แยก จัดหน้า</th><td>รวมไฟล์ แยกตามบุ๊กมาร์ก หมุน สลับหน้า บีบอัดไฟล์</td><td>—</td></tr>
+        <tr><th scope="row">แก้ข้อความ</th><td>แก้ข้อความไทยและอังกฤษ เลือกฟอนต์และขนาดได้</td><td>เหมาะกับการแก้คำหรือบรรทัดสั้นๆ ไม่เหมาะกับการจัดหน้าใหม่ทั้งหน้า</td></tr>
+        <tr><th scope="row">เซ็นและรับรอง</th><td>วาด พิมพ์ หรือใช้รูปลายเซ็น, Digital ID, ตรายาง, สำเนาถูกต้อง</td><td>—</td></tr>
+        <tr><th scope="row">แปลงไฟล์</th><td>Word, Excel, PowerPoint, PDF/A</td><td>ไฟล์สแกนต้องทำ OCR ก่อน</td></tr>
+        <tr><th scope="row">OCR</th><td>ไฟล์สแกนค้นหาข้อความได้</td><td>อาจอ่านผิด ควรตรวจชื่อ ตัวเลข วันที่ และจำนวนเงิน</td></tr>
+        <tr><th scope="row">ตรวจงานเขียนแบบ</th><td>เปิด DWG วัดระยะและพื้นที่</td><td>ไม่ต้องมี AutoCAD</td></tr>
+        <tr><th scope="row">ใบกำกับภาษี e-Tax</th><td>สร้าง PDF/A-3 พร้อม XML</td><td>—</td></tr>
+        <tr><th scope="row">ความปลอดภัย</th><td>ใส่รหัสผ่าน ปิดทับข้อมูลลับถาวร</td><td>—</td></tr>
+        <tr><th scope="row">งานจำนวนมาก</th><td>ทำหลายไฟล์พร้อมกัน</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="wrap bento" aria-label="จุดเด่น">
   <figure class="green-box">
     <figcaption><b>เปิดแบบ DWG แล้ววัดได้ทันที</b><span>เปิดปิดเลเยอร์ วัดระยะ วัดพื้นที่ ตามสเกลจริง</span></figcaption>
-    <img src="assets/img/dwg-measure.52a3113c.jpg" alt="แปลนบ้านตัวอย่างเปิดในโปรแกรม พร้อมผลวัดพื้นที่ วัดระยะ และนับประตู" width="1280" height="820" loading="lazy" decoding="async">
+    <img src="assets/img/dwg-measure.27927f9a.jpg" alt="แปลนบ้านตัวอย่างเปิดในโปรแกรม พร้อมผลวัดพื้นที่ วัดระยะ และนับประตู" width="1280" height="820" loading="lazy" decoding="async">
   </figure>
   <figure class="orange-box">
     <figcaption><b>“<span class="nowrap">สำเนาถูกต้อง</span>” ในคลิกเดียว</b><span>ไม่ต้องพิมพ์ออกมาเซ็น แล้วสแกนกลับเข้าไปอีก</span></figcaption>
@@ -983,32 +1246,46 @@
 </section>
 
 <section class="wrap section" id="install">
-  <h2>ติดตั้งใน 3 ขั้นตอน</h2>
-  <p class="sub">ขั้นที่ 2 Windows จะขึ้น<span class="nowrap">หน้าจอสีน้ำเงิน</span> เป็นเรื่องปกติของ<span class="nowrap">โปรแกรม</span>ฟรีจาก<span class="nowrap">ผู้พัฒนารายเล็ก</span></p>
+  <h2>ติดตั้งใน 2 ขั้นตอน</h2>
   <ol class="steps">
     <li>
       <span class="num">ขั้นที่ 1</span>
-      <div><p class="title">กด<span class="nowrap">ดาวน์โหลด</span></p><p class="desc">จะได้ไฟล์ YRK.EasyPdf-win-Setup.exe ในโฟลเดอร์ Downloads</p></div>
-      <div class="file"><img src="assets/img/icon.2f623f0b.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><p>YRK.EasyPdf-win-Setup.exe</p><p>102 MB · ดับเบิลคลิกเพื่อเปิด</p></div></div>
+      <p class="title">กดปุ่ม Microsoft Store ด้านบน แล้วกด "รับ" (Get) ในหน้า Microsoft Store</p>
     </li>
     <li>
       <span class="num">ขั้นที่ 2</span>
-      <div><p class="title">ถ้าขึ้น<span class="nowrap">หน้าจอสีน้ำเงิน</span></p><p class="desc">กด <strong><span class="nowrap">ข้อมูลเพิ่มเติม</span></strong> แล้วกด <strong><span class="nowrap">ยืนยันการเรียกใช้</span></strong> (Windows ภาษาอังกฤษ: <span lang="en">More info</span> แล้ว <span lang="en">Run anyway</span>)</p><p class="desc">ไม่อยากเห็นหน้าจอนี้? <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">ติดตั้งจาก Microsoft Store</a></p></div>
-      <div class="smartscreen" aria-hidden="true">
-        <p class="head">Windows ให้การปกป้องพีซีของคุณแล้ว</p>
-        <p class="info">Microsoft Defender SmartScreen ได้ป้องกันไม่ให้แอปที่ไม่รู้จักสามารถเริ่มต้นทำงานได้…</p>
-        <p><span class="mark">① <span class="nowrap">ข้อมูลเพิ่มเติม</span></span></p>
-        <p class="app"><span class="nowrap">โปรแกรม</span>: YRK.EasyPdf-win-Setup.exe<br>ผู้เผยแพร่: ผู้เผยแพร่ที่ไม่รู้จัก</p>
-        <div class="buttons"><span class="mark">② <span class="nowrap">ยืนยันการเรียกใช้</span></span><span>ไม่ต้องเรียกใช้</span></div>
-      </div>
-    </li>
-    <li>
-      <span class="num">ขั้นที่ 3</span>
-      <div><p class="title"><span class="nowrap">โปรแกรม</span>เปิดเอง พร้อมใช้</p><p class="desc">มีไอคอนบนเดสก์ท็อป เลือกงานจากหน้าแรกได้เลย</p></div>
-      <img src="assets/img/home.93327a20.jpg" alt="หน้าแรกของ YRK PDF มีการ์ดเครื่องมือ เช่น รวม PDF แยก PDF" width="1280" height="820" loading="lazy" decoding="async">
+      <p class="title">เปิด YRK PDF จากเมนู Start</p>
     </li>
   </ol>
-  <p class="after"><span class="nowrap">หน้าจอสีน้ำเงิน</span>ไม่ได้แปลว่ามีไวรัส แต่ควร<span class="nowrap">ดาวน์โหลด</span>จากหน้านี้เท่านั้น · <a href="#faq-smartscreen">อ่านเหตุผล</a> · <a href="#faq-check">วิธีตรวจไฟล์</a> · <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">หรือติดตั้งจาก <span class="nowrap">Microsoft Store</span></a></p>
+  <details class="install-exe">
+    <summary>ติดตั้งจากไฟล์ .exe แทน<span class="chev" aria-hidden="true">+</span></summary>
+    <h3>ติดตั้งใน 3 ขั้นตอน</h3>
+    <p class="sub">ขั้นที่ 2 Windows จะขึ้น<span class="nowrap">หน้าจอสีน้ำเงิน</span> เป็นเรื่องปกติของ<span class="nowrap">โปรแกรม</span>ฟรีจาก<span class="nowrap">ผู้พัฒนารายเล็ก</span></p>
+    <ol class="steps">
+      <li>
+        <span class="num">ขั้นที่ 1</span>
+        <div><p class="title">กด<span class="nowrap">ดาวน์โหลด</span></p><p class="desc">จะได้ไฟล์ YRK.EasyPdf-win-Setup.exe ในโฟลเดอร์ Downloads</p></div>
+        <div class="file"><img src="assets/img/icon.2f623f0b.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><p>YRK.EasyPdf-win-Setup.exe</p><p>102 MB · ดับเบิลคลิกเพื่อเปิด</p></div></div>
+      </li>
+      <li>
+        <span class="num">ขั้นที่ 2</span>
+        <div><p class="title">ถ้าขึ้น<span class="nowrap">หน้าจอสีน้ำเงิน</span></p><p class="desc">กด <strong><span class="nowrap">ข้อมูลเพิ่มเติม</span></strong> แล้วกด <strong><span class="nowrap">ยืนยันการเรียกใช้</span></strong> (Windows ภาษาอังกฤษ: <span lang="en">More info</span> แล้ว <span lang="en">Run anyway</span>)</p></div>
+        <div class="smartscreen" aria-hidden="true">
+          <p class="head">Windows ให้การปกป้องพีซีของคุณแล้ว</p>
+          <p class="info">Microsoft Defender SmartScreen ได้ป้องกันไม่ให้แอปที่ไม่รู้จักสามารถเริ่มต้นทำงานได้…</p>
+          <p><span class="mark">① <span class="nowrap">ข้อมูลเพิ่มเติม</span></span></p>
+          <p class="app"><span class="nowrap">โปรแกรม</span>: YRK.EasyPdf-win-Setup.exe<br>ผู้เผยแพร่: ผู้เผยแพร่ที่ไม่รู้จัก</p>
+          <div class="buttons"><span class="mark">② <span class="nowrap">ยืนยันการเรียกใช้</span></span><span>ไม่ต้องเรียกใช้</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="num">ขั้นที่ 3</span>
+        <div><p class="title"><span class="nowrap">โปรแกรม</span>เปิดเอง พร้อมใช้</p><p class="desc">มีไอคอนบนเดสก์ท็อป เลือกงานจากหน้าแรกได้เลย</p></div>
+        <img src="assets/img/home.5b9dfc84.jpg" alt="หน้าแรกของ YRK PDF มีการ์ดเครื่องมือ เช่น รวม PDF แยก PDF" width="1280" height="820" loading="lazy" decoding="async">
+      </li>
+    </ol>
+    <p class="after"><span class="nowrap">หน้าจอสีน้ำเงิน</span>ไม่ได้แปลว่ามีไวรัส แต่ควร<span class="nowrap">ดาวน์โหลด</span>จากหน้านี้เท่านั้น · <a href="#faq-smartscreen">อ่านเหตุผล</a> · <a href="#faq-check">วิธีตรวจไฟล์</a> · <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">หรือติดตั้งจาก <span class="nowrap">Microsoft Store</span></a></p>
+  </details>
 </section>
 
 <section class="wrap section faq" id="faq">
@@ -1020,13 +1297,17 @@
   </nav>
 
   <h3 id="faq-general">ทั่วไป</h3>
-  <details><summary>ฟรีจริงไหม มีค่าใช้จ่ายแอบแฝงหรือเปล่า</span><span class="chev" aria-hidden="true">+</span></summary>
+  <details><summary>ฟรีจริงไหม มีค่าใช้จ่ายแอบแฝงหรือเปล่า<span class="chev" aria-hidden="true">+</span></summary>
     <p>ฟรีจริงทุกความสามารถ ไม่มีรุ่นเสียเงิน ไม่มีรุ่นทดลองที่หมดอายุ ไม่มีโฆษณา และไม่ต้องใส่บัตรเครดิตหรือสมัครบัญชี</p></details>
   <details><summary>ใช้ในบริษัทหรือในงานได้ไหม<span class="chev" aria-hidden="true">+</span></summary>
     <p>ได้ ใช้ได้ฟรีทั้งส่วนตัว ในงาน และในบริษัท ติดตั้งได้ไม่จำกัดจำนวนเครื่อง</p>
     <p>ถ้าเครื่องบริษัทติดตั้งไฟล์ .exe ไม่ได้ ลองติดตั้งจาก <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW"><span class="nowrap">Microsoft Store</span></a> หรือใช้รุ่นพกพา (Portable) บางบริษัทปิดทั้งสองทาง ให้ถามฝ่าย IT ก่อน</p></details>
   <details><summary>ใช้กับ Mac หรือมือถือได้ไหม<span class="chev" aria-hidden="true">+</span></summary>
     <p>ตอนนี้รองรับเฉพาะ<span class="nowrap">คอมพิวเตอร์</span> Windows 10 และ 11 แบบ 64 บิต</p></details>
+  <details id="faq-acrobat"><summary>ต่างจาก Adobe Acrobat อย่างไร<span class="chev" aria-hidden="true">+</span></summary>
+    <p>Adobe Acrobat Reader ใช้ฟรี อ่าน คอมเมนต์ กรอกฟอร์ม และเซ็นเอกสารได้ ส่วนการแก้ข้อความ แปลง PDF เป็น Word หรือ Excel และรวมไฟล์ ต้องใช้ Acrobat Standard หรือ Acrobat Pro ซึ่งเป็นแบบสมัครสมาชิกรายเดือนหรือรายปี</p>
+    <p>YRK PDF ทำงานเหล่านี้ได้ฟรี ไม่ต้องสมัครสมาชิก และทำงานในเครื่องโดยไม่อัปโหลดเอกสาร แต่ตอนนี้ใช้ได้เฉพาะ Windows ขณะที่ Acrobat มีบน Mac มือถือ และเว็บด้วย และ YRK PDF ไม่ได้มีทุกความสามารถของ Acrobat</p>
+    <p>ข้อมูลของ Adobe ตรวจจากหน้าเว็บของ Adobe เมื่อธันวาคม 2569 อาจเปลี่ยนได้ · Adobe และ Acrobat เป็นเครื่องหมายการค้าของ Adobe · YRK PDF ไม่เกี่ยวข้องกับ Adobe</p></details>
   <details><summary><span>ต้องต่อ<span class="nowrap">อินเทอร์เน็ต</span>ไหม</span><span class="chev" aria-hidden="true">+</span></summary>
     <p>ไม่ต้อง ทุกความสามารถใช้แบบออฟไลน์ได้ ยกเว้น OCR ภาษาที่ยังไม่มีในเครื่อง ซึ่งต้องต่อ<span class="nowrap">อินเทอร์เน็ต</span>ครั้งแรกเพื่อ<span class="nowrap">ดาวน์โหลด</span>ไฟล์ภาษา นอกจากนั้นใช้<span class="nowrap">อินเทอร์เน็ต</span>เฉพาะตอนตรวจอัปเดต (ถ้าอนุญาต) และประทับเวลา<span class="nowrap">ลายเซ็น</span>ดิจิทัล (ถ้าเลือก)</p></details>
   <details><summary>ติดตั้งแบบไหนดี<span class="chev" aria-hidden="true">+</span></summary>
@@ -1163,9 +1444,9 @@
         </a>
       </div>
       <p class="final-meta"><a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Portable.zip">รุ่นพกพา (Portable) ไม่ต้องติดตั้ง</a></p>
-      <p class="final-meta"><span class="nowrap">ตัวติดตั้ง .exe</span> · Windows 10 / 11 · 102 MB · <a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases"><span class="nowrap">รุ่นก่อนหน้า</span></a> · <a href="compare/">เทียบตัวเลือกดาวน์โหลด</a></p>
+      <p class="final-meta"><span class="nowrap">ตัวติดตั้ง .exe</span> · Windows 10 / 11 (64 บิต) · 102 MB · <a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases"><span class="nowrap">รุ่นก่อนหน้า</span></a> · <a href="compare/">เทียบตัวเลือกดาวน์โหลด</a></p>
     </div>
-    <div class="final-monitor"><img src="assets/img/home.93327a20.jpg" alt="หน้าจอ Home ของโปรแกรม YRK PDF" width="1280" height="820" loading="lazy" decoding="async"></div>
+    <div class="final-monitor"><img src="assets/img/home.5b9dfc84.jpg" alt="หน้าจอ Home ของโปรแกรม YRK PDF" width="1280" height="820" loading="lazy" decoding="async"></div>
   </div>
 </section>
 </main>
@@ -1198,12 +1479,114 @@
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="wrap">
     <img src="assets/img/icon.2f623f0b.png" alt="" width="128" height="128" loading="lazy" decoding="async">
-    <div class="name">YRK PDF<small>สำหรับ Windows 10 และ 11</small></div>
-    <a class="btn primary" tabindex="-1" href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> <span class="nowrap">ดาวน์โหลด</span></a>
+    <div class="name">YRK PDF<small>สำหรับ Windows 10 และ 11 (64 บิต)</small></div>
+    <a class="btn primary" tabindex="-1" href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">ติดตั้งจาก Store</a>
   </div>
 </div>
 
 <script>
+  // Enhance the screenshot slideshow only when JavaScript is available.
+  (function () {
+    var slider = document.querySelector(".hero-slideshow");
+    var frame = slider.querySelector(".hero-frame");
+    var images = frame.querySelectorAll("img");
+    var buttons = slider.querySelectorAll(".hero-pills button");
+    var caption = slider.querySelector(".hero-caption");
+    var toggle = slider.querySelector(".hero-toggle");
+    var narrow = matchMedia("(width < 720px)");
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    var index = 0, playing = !narrow.matches && !reduced.matches, hovering = false, timer;
+    var request = 0, autoRun = 0, pendingManual = false, holdUntil = 0;
+    var loaded = document.readyState === "complete";
+    function canPlay() {
+      return playing && !narrow.matches && !reduced.matches && !document.hidden &&
+        !hovering && !slider.querySelector(":focus-visible");
+    }
+    function loadImage(next) {
+      var image = images[next];
+      if (!image.hasAttribute("src")) {
+        image.srcset = image.dataset.srcset;
+        image.src = image.dataset.src;
+      }
+      return image.decode().catch(function (error) {
+        // Allow a failed deferred image to be requested again.
+        if (image.dataset.src && next !== index && !image.naturalWidth) {
+          image.removeAttribute("srcset");
+          image.removeAttribute("src");
+        }
+        throw error;
+      });
+    }
+    function schedule() {
+      clearTimeout(timer);
+      var run = ++autoRun;
+      toggle.setAttribute("aria-label", playing ? toggle.dataset.pause : toggle.dataset.play);
+      toggle.classList.toggle("paused", !playing);
+      if (loaded && canPlay() && !pendingManual) {
+        var next = (index + 1) % images.length;
+        loadImage(next).catch(function () {});
+        timer = setTimeout(function () { show(next, false, run); }, Math.max(6000, holdUntil - Date.now()));
+      }
+    }
+    async function show(next, manual, run) {
+      var currentRequest = ++request;
+      if (manual) {
+        pendingManual = true;
+        schedule();
+      }
+      try {
+        await loadImage(next);
+      } catch (error) {
+        if (currentRequest === request && (manual || run === autoRun)) {
+          pendingManual = false;
+          schedule();
+        }
+        return;
+      }
+      if (currentRequest !== request || (!manual && (run !== autoRun || !canPlay()))) return;
+      pendingManual = false;
+      index = next;
+      images.forEach(function (image, i) {
+        image.setAttribute("aria-hidden", String(i !== index));
+        buttons[i].setAttribute("aria-pressed", String(i === index));
+      });
+      caption.setAttribute("aria-live", manual ? "polite" : "off");
+      caption.textContent = buttons[index].dataset.caption;
+      if (manual) {
+        holdUntil = Date.now() + 12000;
+        // Scroll only the row of buttons sideways, never the page.
+        var row = buttons[index].parentNode, b = buttons[index];
+        if (b.offsetLeft < row.scrollLeft || b.offsetLeft + b.offsetWidth > row.scrollLeft + row.clientWidth)
+          row.scrollLeft = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+      }
+      schedule();
+    }
+    window.addEventListener("load", function () { loaded = true; schedule(); }, { once: true });
+    buttons.forEach(function (button, i) {
+      button.addEventListener("click", function () { show(i, true); });
+    });
+    toggle.addEventListener("click", function () {
+      playing = !playing;
+      if (playing) holdUntil = 0;
+      schedule();
+    });
+    frame.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") { hovering = true; schedule(); }
+    });
+    frame.addEventListener("pointerleave", function () { hovering = false; schedule(); });
+    slider.addEventListener("focusin", schedule);
+    slider.addEventListener("focusout", function () { setTimeout(schedule, 0); });
+    document.addEventListener("visibilitychange", schedule);
+    [narrow, reduced].forEach(function (query) {
+      query.addEventListener("change", function () {
+        if (query.matches) playing = false;
+        schedule();
+      });
+    });
+    slider.classList.add("enhanced");
+    schedule();
+  })();
+
   // Offer a Windows handoff on non-Windows phones/tablets without loading any services.
   (function () {
     var ua = navigator.userAgent, data = navigator.userAgentData;
@@ -1211,18 +1594,23 @@
     var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (data && data.mobile);
     if (windows || !mobile) return;
-    var strings = ["ส่งลิงก์ไปเปิดบนคอม","โปรแกรมสำหรับ Windows 10 / 11 · ","ดาวน์โหลดตรง (.exe)","คัดลอกลิงก์แล้ว ส่งไปเปิดบนคอม Windows ได้เลย","คัดลอกลิงก์นี้ไปเปิดบนคอม Windows"];
-    var url = "https://pdf.yrklab.com/";
-    var notice = document.createElement("p"), direct = document.createElement("a");
-    notice.className = "mobile-handoff meta";
-    notice.append(document.createTextNode(strings[1]));
-    direct.href = document.querySelector("#hero-cta .btn").href;
-    direct.textContent = strings[2];
-    notice.append(direct);
+    var strings = document.documentElement.lang === "th" ? ["ส่งลิงก์ไปเปิดบนคอม","โปรแกรมสำหรับ Windows 10 / 11 (64 บิต) · ","ดาวน์โหลดตรง (.exe)","คัดลอกลิงก์แล้ว ส่งไปเปิดบนคอม Windows ได้เลย","คัดลอกลิงก์นี้ไปเปิดบนคอม Windows"] : ["Send link to your computer","For Windows 10 / 11 (64-bit) · ","Direct download (.exe)","Link copied. Send it to your Windows computer.","Copy this link to open on your Windows computer"];
+    var url = document.querySelector('link[rel="canonical"]').href;
+    var cta = document.getElementById("hero-cta");
+    var installer = cta.querySelector('a[href$="/YRK.EasyPdf-win-Setup.exe"]');
+    if (installer) {
+      var notice = document.createElement("p"), direct = document.createElement("a");
+      notice.className = "mobile-handoff meta";
+      notice.append(document.createTextNode(strings[1]));
+      direct.href = installer.href;
+      direct.textContent = strings[2];
+      notice.append(direct);
+      cta.append(notice);
+    }
     var status = document.createElement("p");
     status.className = "handoff-status";
     status.setAttribute("role", "status");
-    document.getElementById("hero-cta").append(notice, status);
+    cta.append(status);
     async function copyLink() {
       try {
         await navigator.clipboard.writeText(url);
@@ -1244,10 +1632,10 @@
         else window.prompt(strings[4], url);
       }
     }
-    document.querySelectorAll('a.btn[href$="/YRK.EasyPdf-win-Setup.exe"]').forEach(function (link) {
+    document.querySelectorAll('#hero-cta .store-badge, a.btn[href$="/YRK.EasyPdf-win-Setup.exe"], a.btn[href^="https://apps.microsoft.com/"]').forEach(function (link) {
       var button = document.createElement("button");
       button.type = "button";
-      button.className = link.className + " handoff-button";
+      button.className = (link.matches("#hero-cta .store-badge") ? "btn primary big" : link.className) + " handoff-button";
       button.textContent = strings[0];
       if (link.hasAttribute("tabindex")) button.tabIndex = link.tabIndex;
       button.addEventListener("click", async function () {
@@ -1265,7 +1653,7 @@
   // The bar at the bottom appears once the big download button has scrolled out of view, and goes again at the
   // last section, which has its own button: otherwise it would cover the footer.
   (function () {
-    var bar = document.getElementById("sticky"), cta = document.getElementById("hero-cta"), end = document.querySelector(".final");
+    var bar = document.getElementById("sticky"), cta = document.querySelector("#hero-cta > .store-badge, #hero-cta > .handoff-button"), end = document.querySelector(".final");
     var past = false, atEnd = false;
     function update() {
       var shown = past && !atEnd;
@@ -1370,6 +1758,20 @@
     var userPlayed = false;
     var opener;
     var startTime = 0;
+
+    function loadPoster() {
+      preview.poster = preview.dataset.poster;
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, observer) {
+        if (entries[0].isIntersecting) {
+          loadPoster();
+          observer.disconnect();
+        }
+      }, { rootMargin: '200px' }).observe(frame);
+    } else {
+      loadPoster();
+    }
 
     function updatePreview() {
       var shouldPlay = !document.hidden && visible && !dialog.open && !userPaused &&
