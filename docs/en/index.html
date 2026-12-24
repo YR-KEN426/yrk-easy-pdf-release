@@ -56,6 +56,7 @@
     --bento-blue: linear-gradient(160deg, #edf3fd 0%, #f7f9fe 100%);
     --bento-purple: linear-gradient(160deg, #f3eefc 0%, #faf8fe 100%);
     --shadow-chip: 0 16px 36px -12px rgba(14, 17, 22, 0.25);
+    --web-band: #edf3fd;
     --focus: #1565c0;
   }
   @media (prefers-color-scheme: dark) {
@@ -82,6 +83,7 @@
       --bento-blue: var(--bg-soft);
       --bento-purple: var(--bg-soft);
       --shadow-chip: 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+      --web-band: #1e2430;
       --focus: #90caf9;
     }
   }
@@ -113,7 +115,7 @@
   .store-badge picture, .store-badge img { display: block; }
   .store-badge img { height: 56px; width: auto; }
   .store-badge:hover { opacity: 0.9; }
-  #hero-cta > .btn.big { line-height: 24px; }
+  #hero-cta .btn.big { line-height: 24px; }
 
   /* Native buttons use the same styling as the download links. */
   button.btn { border: 0; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
@@ -199,12 +201,40 @@
   .hero .lead { margin: 14px auto 0; max-width: 620px; font-size: 19px; color: var(--muted); }
   .cta { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .cta .meta { margin: 0; font-size: 14px; color: var(--muted-2); }
-  .cta .meta a { color: var(--muted-2); white-space: nowrap; }
+  .cta .meta a { color: var(--red); font-weight: 600; white-space: nowrap; }
+  .cta .meta a:hover { text-decoration-thickness: 2px; }
+  .dl { position: relative; display: inline-block; }
+  .dl svg { margin-right: 3px; vertical-align: -1px; }
+  .dl-tip { position: absolute; z-index: 4; top: 100%; left: 0; width: 260px; margin-top: 8px; padding: 10px 14px; border-radius: 10px;
+    background: var(--dark-btn); color: var(--dark-btn-text); box-shadow: var(--shadow-chip); font-size: 13px; line-height: 1.5; text-align: left;
+    visibility: hidden; opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
+  .dl-tip strong { display: block; }
+  /* Bridges the gap, so the pointer can move onto the explanation. */
+  .dl-tip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; }
+  .dl:hover .dl-tip, .dl:focus-within .dl-tip { visibility: visible; opacity: 1; }
+  .dl.dismissed .dl-tip { visibility: hidden; opacity: 0; }
+  @media (max-width: 959px) { .dl:last-child .dl-tip { left: auto; right: 0; } }
+  @media (max-width: 720px) {
+    .cta .meta { position: relative; }
+    .dl { position: static; }
+    .dl-tip, .dl:last-child .dl-tip { left: 0; right: 0; width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dl-tip { transition: none; } }
   .cta .meta.zip a { color: var(--accent); font-weight: 600; }
 
   .hero-layout { max-width: 1360px; margin-inline: auto; display: grid; gap: 28px; }
   .hero-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 0; font-size: 15px; color: var(--muted); }
   .hero-privacy svg { color: var(--green); }
+  .hero-web { margin: 4px 0 0; font-size: 14px; color: var(--muted-2); }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .web-badge { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 18px 6px 14px;
+    border: 1.5px solid var(--text); border-radius: 6px; color: var(--text); text-decoration: none; text-align: left; }
+  .web-badge:hover { background: var(--bg-soft); }
+  .web-badge svg { flex: none; }
+  .web-badge span { line-height: 1.3; }
+  .web-badge small, .web-badge strong { display: block; white-space: nowrap; }
+  .web-badge small { font-size: 12px; }
+  .web-badge strong { font-size: 18px; font-weight: 600; }
   .hero-slideshow { min-width: 0; }
   .hero-frame { position: relative; aspect-ratio: 1280 / 820; overflow: hidden; border-radius: 16px;
     background: var(--surface); border: 1px solid rgba(14, 17, 22, 0.08);
@@ -239,6 +269,7 @@
     .hero-text { text-align: left; margin: 0 0 112px; }
     .hero h1 { font-size: clamp(32px, 3.3vw, 46px); }
     #hero-cta { align-items: flex-start; }
+    .hero-actions { justify-content: flex-start; }
     .hero-privacy { justify-content: flex-start; }
     .hero-pills { flex-wrap: wrap; }
   }
@@ -261,6 +292,34 @@
   .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 32px; }
   .trust span { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-soft); border-radius: 999px; padding: 10px 18px; font-size: 15px; color: var(--link); }
   .trust svg { stroke: var(--green); }
+
+  /* Web version band */
+  .web-band-wrap { padding-top: 40px; }
+  .web-band { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 24px; background: var(--web-band); }
+  .web-band-text { padding: 32px 24px; }
+  .web-band h2 { margin: 12px 0 0; font-size: clamp(22px, 7vw, 28px); line-height: 1.3; letter-spacing: -0.015em; }
+  .web-band-text > p { margin: 10px 0 0; max-width: 560px; color: var(--muted); }
+  .web-band ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .web-band li { padding: 6px 14px; border: 1px solid var(--nav-line); border-radius: 999px; background: var(--bg); font-size: 15px; }
+  .web-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; font-size: 15px; color: var(--muted); }
+  .web-band-actions .btn { font-size: 18px; }
+  .web-band-art { display: none; position: relative; }
+  .web-doc-back, .web-doc { position: absolute; left: 50%; width: 250px; height: 380px; border-radius: 4px; }
+  .web-doc-back { top: 38px; margin-left: -95px; background: #b9c5d6; transform: rotate(8deg); }
+  .web-doc { top: 28px; margin-left: -145px; padding: 20px 22px; background: #ffffff; color: #0e1116; font-size: 13px;
+    box-shadow: 0 8px 24px rgba(14, 17, 22, 0.12); transform: rotate(-5deg); }
+  .web-doc p { display: flex; align-items: baseline; justify-content: space-between; margin: 0; padding: 6px 0; border-bottom: 1px solid #d5dae1; }
+  .web-doc p:first-child { border-bottom: 2px solid #0e1116; }
+  .web-doc p:first-child b { font-size: 18px; }
+  .web-doc p:last-of-type { border-bottom: 0; }
+  .web-stamp { display: inline-block; margin: 8px 0 0 4px; padding: 5px 16px; border: 3px solid #b3261e; border-radius: 7px;
+    color: #b3261e; font-size: 20px; font-weight: 700; white-space: nowrap; transform: rotate(-8deg); }
+  @media (min-width: 860px) {
+    .web-band { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .web-band-text { padding: 40px 0 40px 40px; }
+    .web-band-art { display: block; }
+    .web-band h2 { font-size: clamp(28px, 3.2vw, 36px); }
+  }
 
   /* Promotional video */
   .pv-eyebrow { margin: 0 0 8px; text-align: center; color: var(--red); font-weight: 700; }
@@ -565,6 +624,12 @@
   .sticky .btn { margin-left: auto; }
   @media (prefers-reduced-motion: reduce) { .sticky, .faq .chev, .install-exe .chev { transition: none; } html { scroll-behavior: auto; } }
 
+  /* Keep the menu on one row beside the logo on narrow desktops. */
+  @media (min-width: 901px) and (max-width: 1040px) {
+    .menu { gap: 2px; }
+    .menu a, .menu .help-toggle { padding-inline: 9px; }
+    .menu a.btn { padding-inline: 14px; }
+  }
   @media (max-width: 900px) {
     .menu .text { display: none; }
     .menu-toggle { display: grid; }
@@ -692,7 +757,7 @@
                            "name":  "Does it work on a Mac or a phone?",
                            "acceptedAnswer":  {
                                                   "@type":  "Answer",
-                                                  "text":  "For now it runs only on 64-bit Windows 10 and 11."
+                                                  "text":  "The program runs only on 64-bit Windows 10 and 11. On other devices, try the web version (beta) in your browser. It can merge, split and organize pages, and add text, signatures and stamps. It does less than the Windows program, and phone testing is still under way."
                                               }
                        },
                        {
@@ -700,7 +765,7 @@
                            "name":  "How is it different from Adobe Acrobat?",
                            "acceptedAnswer":  {
                                                   "@type":  "Answer",
-                                                  "text":  "Adobe Acrobat Reader is free for viewing, commenting, filling in forms and signing. Editing text, exporting PDFs to Word or Excel, and combining files need Acrobat Standard or Acrobat Pro, which are sold as monthly or annual subscriptions. YRK PDF does these for free, with no subscription, and works on your computer without uploading your files. It runs on Windows only for now, while Acrobat is also on Mac, mobile and the web, and YRK PDF does not have every Acrobat feature. Adobe details checked on Adobe\u0027s website in December 2026 and may change. Adobe and Acrobat are trademarks of Adobe. YRK PDF is not affiliated with Adobe."
+                                                  "text":  "Adobe Acrobat Reader is free for viewing, commenting, filling in forms and signing. Editing text, exporting PDFs to Word or Excel, and combining files need Acrobat Standard or Acrobat Pro, which are sold as monthly or annual subscriptions. YRK PDF does these for free, with no subscription, and works on your computer without uploading your files. The program runs on Windows only, and the web version covers only some tasks, while Acrobat is also on Mac, mobile and the web, and YRK PDF does not have every Acrobat feature. Adobe details checked on Adobe\u0027s website in December 2026 and may change. Adobe and Acrobat are trademarks of Adobe. YRK PDF is not affiliated with Adobe."
                                               }
                        },
                        {
@@ -724,7 +789,7 @@
                            "name":  "I use the version from this website. Can I move to the Microsoft Store?",
                            "acceptedAnswer":  {
                                                   "@type":  "Answer",
-                                                  "text":  "Yes. Install the Store version alongside it: it uses the same signatures, stamps and settings, so there\u0027s nothing to set up again. When you no longer need the website version, uninstall it and choose to keep your data when the uninstaller asks. You can also keep both; you\u0027ll just see two YRK PDF icons in the Start menu."
+                                                  "text":  "Yes. Install the Store version alongside it: it uses the same signatures, stamps and settings, so there\u0027s nothing to set up again. When you no longer need the version you downloaded here, uninstall it and choose to keep your data when the uninstaller asks. You can also keep both; you\u0027ll just see two YRK PDF icons in the Start menu."
                                               }
                        },
                        {
@@ -868,7 +933,7 @@
                            "name":  "How do I uninstall it?",
                            "acceptedAnswer":  {
                                                   "@type":  "Answer",
-                                                  "text":  "Go to Windows Settings → Apps, choose YRK PDF → Uninstall. For the portable version, just delete the folder. The Microsoft Store version uninstalls the same way, but this may also delete your saved signatures, stamps and settings, so back them up first in Settings → Privacy and safety → Back up data. (If you used the website version before, your data stays in its folder and is not deleted.)"
+                                                  "text":  "Go to Windows Settings → Apps, choose YRK PDF → Uninstall. For the portable version, just delete the folder. The Microsoft Store version uninstalls the same way, but this may also delete your saved signatures, stamps and settings, so back them up first in Settings → Privacy and safety → Back up data. (If you used the version downloaded from this website before, your data stays in its folder and is not deleted.)"
                                               }
                        },
                        {
@@ -900,6 +965,7 @@
     <nav class="menu" aria-label="Main menu">
       <a class="text" href="../en/#tasks">What it does</a>
       <a class="text" href="../en/compare/" data-nav-page="compare">Download options</a>
+      <a class="text" href="https://pdfweb.yrklab.com/">Web version</a>
       <div class="text help">
         <button type="button" class="text help-toggle" aria-expanded="false" aria-controls="help-panel">Help <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="help-panel" class="help-panel" hidden>
@@ -943,6 +1009,7 @@
   <div class="menu-sheet-links">
     <a href="../en/#tasks">What it does</a>
     <a href="../en/compare/" data-nav-page="compare">Download options</a>
+    <a href="https://pdfweb.yrklab.com/">Web version</a>
     <div class="menu-sheet-help">
       <p>Help</p>
       <a href="../en/#faq">Frequently asked questions</a>
@@ -1053,14 +1120,21 @@
     <h1>Read, edit <span class="nowrap">and sign PDFs</span><br><span class="accent">free for Windows</span></h1>
     <p class="lead">YRK PDF (formerly YRK Easy PDF) is free PDF software for Windows that handles PDF tasks, everyday documents and drawing review in one app.</p>
     <div class="cta" id="hero-cta">
-      <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW" class="store-badge">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/badge/store-en-light.99a73f61.svg">
-          <img src="../assets/img/badge/store-en-dark.0e0cd666.svg" alt="Get it from Microsoft" width="161" height="44">
-        </picture>
-      </a>
-      <p class="meta">Windows 10 / 11 (64-bit) · or get the <a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe">.exe</a> v2.0.2 (102 MB) · <a href="#download">portable</a></p>
+      <div class="hero-actions">
+        <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW" class="store-badge">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/badge/store-en-light.99a73f61.svg">
+            <img src="../assets/img/badge/store-en-dark.0e0cd666.svg" alt="Get it from Microsoft" width="161" height="44">
+          </picture>
+        </a>
+        <a class="web-badge" href="https://pdfweb.yrklab.com/">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+          <span><small>Use it in your browser</small> <strong>Open web version</strong></span>
+        </a>
+      </div>
+      <p class="meta">Windows 10 / 11 (64-bit) · or get the <span class="dl"><a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Setup.exe" aria-describedby="tip-exe"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>.exe</a><span class="dl-tip" id="tip-exe" role="tooltip"><strong>Installer for Windows</strong> Updates itself. You may see a blue warning screen the first time you open it.</span></span> (102 MB) · <span class="dl"><a href="https://github.com/YR-KEN426/yrk-easy-pdf-release/releases/latest/download/YRK.EasyPdf-win-Portable.zip" aria-describedby="tip-zip"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>portable</a><span class="dl-tip" id="tip-zip" role="tooltip"><strong>.zip file, nothing to install</strong> Unzip and open it. Handy for USB drives or PCs with restricted permissions.</span></span></p>
     </div>
+    <p class="hero-web">The web version is in beta <span class="nowrap">and has fewer tools.</span></p>
     <p class="hero-privacy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your files stay on your computer</p>
   </div>
 
@@ -1098,6 +1172,36 @@
   <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No ads, no sign-up</span>
   <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Free for business, on any number of PCs</span>
 </div>
+
+<section class="wrap web-band-wrap" id="web" aria-labelledby="web-title">
+  <div class="web-band">
+    <div class="web-band-text">
+      <span class="version-badge">New · Beta</span>
+      <h2 id="web-title">On someone else’s computer? <span class="nowrap">Use your browser.</span></h2>
+      <p>Open the YRK PDF web version and choose a file. Nothing to install, no sign-up, and <span class="nowrap">files are not uploaded.</span></p>
+      <ul aria-label="Some of the tools in the web version">
+        <li>Merge PDF</li>
+        <li>Split PDF</li>
+        <li>Organize pages</li>
+        <li>Images to PDF</li>
+        <li>Add text</li>
+        <li>Signatures</li>
+        <li>Stamps</li>
+      </ul>
+      <div class="web-band-actions"><a class="btn primary" href="https://pdfweb.yrklab.com/">Open web version</a><span>For OCR or DWG drawings, <span class="nowrap">use the Windows program.</span></span></div>
+    </div>
+    <div class="web-band-art" aria-hidden="true">
+      <div class="web-doc-back"></div>
+      <div class="web-doc">
+        <p><b>Quotation</b><span>Sample</span></p>
+        <p><span>Design</span><span>800.00</span></p>
+        <p><span>Printing</span><span>450.00</span></p>
+        <p><b>Total</b><b>1,250.00</b></p>
+        <span class="web-stamp">Certified copy</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="wrap section pv-section" id="video" aria-labelledby="pv-title">
   <p class="pv-eyebrow">See it in action</p>
@@ -1302,10 +1406,11 @@
     <p>Yes. It is free for personal use, at work and in companies, on any number of computers.</p>
     <p>If your work PC can't run .exe files, try the <a href="https://apps.microsoft.com/detail/9NSVPM7NG1QW">Microsoft Store</a> or the portable version. Some companies block both, so check with your IT team first.</p></details>
   <details><summary>Does it work on a Mac or a phone?<span class="chev" aria-hidden="true">+</span></summary>
-    <p>For now it runs only on 64-bit Windows 10 and 11.</p></details>
+    <p>The program runs only on 64-bit Windows 10 and 11.</p>
+    <p>On other devices, try the <a href="https://pdfweb.yrklab.com/">web version</a> (beta) in your browser. It can merge, split and organize pages, and add text, signatures and stamps. It does less than the Windows program, and phone testing is still under way.</p></details>
   <details id="faq-acrobat"><summary>How is it different from Adobe Acrobat?<span class="chev" aria-hidden="true">+</span></summary>
     <p>Adobe Acrobat Reader is free for viewing, commenting, filling in forms and signing. Editing text, exporting PDFs to Word or Excel, and combining files need Acrobat Standard or Acrobat Pro, which are sold as monthly or annual subscriptions.</p>
-    <p>YRK PDF does these for free, with no subscription, and works on your computer without uploading your files. It runs on Windows only for now, while Acrobat is also on Mac, mobile and the web, and YRK PDF does not have every Acrobat feature.</p>
+    <p>YRK PDF does these for free, with no subscription, and works on your computer without uploading your files. The program runs on Windows only, and the web version covers only some tasks, while Acrobat is also on Mac, mobile and the web, and YRK PDF does not have every Acrobat feature.</p>
     <p>Adobe details checked on Adobe's website in December 2026 and may change. Adobe and Acrobat are trademarks of Adobe. YRK PDF is not affiliated with Adobe.</p></details>
   <details><summary>Does it need the internet?<span class="chev" aria-hidden="true">+</span></summary>
     <p>No. Everything works offline, except OCR in a language not on your computer yet, which downloads that language once. Otherwise it goes online only to check for updates (if you allow it) and to timestamp a digital signature (if you choose to).</p></details>
@@ -1316,7 +1421,7 @@
       <li>Microsoft Store: installs through the Store with no blue warning screen; the Store keeps it updated.</li>
     </ul></details>
   <details class="last"><summary>I use the version from this website. Can I move to the Microsoft Store?<span class="chev" aria-hidden="true">+</span></summary>
-    <p>Yes. Install the Store version alongside it: it uses the same signatures, stamps and settings, so there's nothing to set up again. When you no longer need the website version, uninstall it and choose to keep your data when the uninstaller asks. You can also keep both; you'll just see two YRK PDF icons in the Start menu.</p></details>
+    <p>Yes. Install the Store version alongside it: it uses the same signatures, stamps and settings, so there's nothing to set up again. When you no longer need the version you downloaded here, uninstall it and choose to keep your data when the uninstaller asks. You can also keep both; you'll just see two YRK PDF icons in the Start menu.</p></details>
 
   <h3 id="faq-install">Installing and safety</h3>
   <details id="faq-smartscreen"><summary>Why does a blue “Windows protected your PC” screen appear?<span class="chev" aria-hidden="true">+</span></summary>
@@ -1371,7 +1476,7 @@
     <p>In version 1.1.3 and older, the start page covers this button. If you don't see it, open any PDF and wait about half a minute: the button appears at the top.</p></details>
   <details><summary>How do I uninstall it?<span class="chev" aria-hidden="true">+</span></summary>
     <p>Go to Windows Settings → Apps, choose YRK PDF → Uninstall. For the portable version, just delete the folder.</p>
-    <p>The Microsoft Store version uninstalls the same way, but this may also delete your saved signatures, stamps and settings, so back them up first in Settings → Privacy and safety → Back up data. (If you used the website version before, your data stays in its folder and is not deleted.)</p></details>
+    <p>The Microsoft Store version uninstalls the same way, but this may also delete your saved signatures, stamps and settings, so back them up first in Settings → Privacy and safety → Back up data. (If you used the version downloaded from this website before, your data stays in its folder and is not deleted.)</p></details>
   <details id="faq-support"><summary>How can I support the developer?<span class="chev" aria-hidden="true">+</span></summary>
     <p>Support is voluntary, by PromptPay, Ko-fi or GitHub Sponsors. See every option under <a href="#support">Support the developer</a>.</p></details>
   <details class="last"><summary>I'm stuck, or I'd like a new feature. Where do I tell you?<span class="chev" aria-hidden="true">+</span></summary>
@@ -1652,7 +1757,7 @@
   // The bar at the bottom appears once the big download button has scrolled out of view, and goes again at the
   // last section, which has its own button: otherwise it would cover the footer.
   (function () {
-    var bar = document.getElementById("sticky"), cta = document.querySelector("#hero-cta > .store-badge, #hero-cta > .handoff-button"), end = document.querySelector(".final");
+    var bar = document.getElementById("sticky"), cta = document.querySelector("#hero-cta .store-badge, #hero-cta .handoff-button"), end = document.querySelector(".final");
     var past = false, atEnd = false;
     function update() {
       var shown = past && !atEnd;
@@ -1670,6 +1775,12 @@
       update();
     }).observe(end);
   })();
+
+  // Escape hides the explanation of a download link until the pointer or focus returns.
+  document.querySelectorAll(".dl").forEach(function (item) {
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape" && item.matches(":hover, :focus-within")) item.classList.add("dismissed"); });
+    ["mouseenter", "focusin"].forEach(function (name) { item.addEventListener(name, function () { item.classList.remove("dismissed"); }); });
+  });
 
   // Keep every question in HTML and enhance the list when JavaScript is available.
   (function () {
